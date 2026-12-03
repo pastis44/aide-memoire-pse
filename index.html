@@ -1,0 +1,1023 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14285a">
+<meta name="description" content="Aide-mémoire de terrain pour secouristes PSE 1 et PSE 2 : fiches RTN, bilan victime, minuteurs, nombreuses victimes.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PSE">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Aide-mémoire PSE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout : appli mobile une colonne. Bandeau titre marine par onglet, contenu sur fond clair, barre d'onglets en bas. Orange haute visibilité réservé aux actions et repères. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f6f8fb; --fg:#101b33; --muted:#5a6680; --line:#dbe1ea;
+  --brand:#14285a; --brand-2:#1f3a7a; --on-brand:#ffffff; --on-brand-muted:#b8c4e0;
+  --accent:#e2560b; --accent-soft:#fdeee4; --on-accent:#ffffff;
+  --red:#c0262d; --red-soft:#fbe9ea; --amber:#9a5b00; --amber-soft:#fff3dc; --green:#1f7a3d; --green-soft:#e5f4ea;
+  --mark:#ffe28a; --shadow:0 1px 2px rgba(16,27,51,.06),0 4px 14px rgba(16,27,51,.06);
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1122; --surface:#131d35; --surface-2:#0f182d; --fg:#e7ecf5; --muted:#97a3bd; --line:#26334f;
+  --brand:#0f1b3a; --brand-2:#1a2b55; --on-brand:#eef2fa; --on-brand-muted:#93a3c7;
+  --accent:#ff7a33; --accent-soft:#3a2214; --on-accent:#1b0c03;
+  --red:#ff7b7f; --red-soft:#3b1a20; --amber:#f2b552; --amber-soft:#33270f; --green:#6fd08f; --green-soft:#14301f;
+  --mark:#6b5410; --shadow:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1122; --surface:#131d35; --surface-2:#0f182d; --fg:#e7ecf5; --muted:#97a3bd; --line:#26334f;
+  --brand:#0f1b3a; --brand-2:#1a2b55; --on-brand:#eef2fa; --on-brand-muted:#93a3c7;
+  --accent:#ff7a33; --accent-soft:#3a2214; --on-accent:#1b0c03;
+  --red:#ff7b7f; --red-soft:#3b1a20; --amber:#f2b552; --amber-soft:#33270f; --green:#6fd08f; --green-soft:#14301f;
+  --mark:#6b5410; --shadow:none; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--brand)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:.01em;text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:1.85rem;line-height:1.05}
+h2{font-size:1.3rem;line-height:1.15}
+h3{font-size:1.1rem;line-height:1.2}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.eyebrow{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;font-weight:600;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Bandeau */
+.topbar{background:var(--brand);color:var(--on-brand)}
+.topbar .wrap{padding-block:14px 16px;display:flex;flex-direction:column;gap:10px}
+.topbar .eyebrow{color:var(--on-brand-muted)}
+.brandrow{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
+.logo svg{width:20px;height:20px;stroke-width:2.6}
+.iconbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:var(--on-brand);border-radius:10px;height:40px;min-width:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:.9rem}
+.back{background:none;border:none;color:var(--on-brand-muted);display:inline-flex;align-items:center;gap:4px;padding:4px 0;font-weight:600;font-size:.92rem;align-self:flex-start}
+.search{position:relative}
+.search .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;font:inherit;font-size:16px;height:48px;padding:0 44px 0 44px;border-radius:12px;border:none;background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+.search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);height:36px;width:36px;display:grid;place-items:center}
+main.wrap{padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* Éléments */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;box-shadow:var(--shadow)}
+.btn{border:none;border-radius:11px;min-height:46px;padding:0 18px;font-weight:700;background:var(--accent);color:var(--on-accent);font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.secondary{background:var(--surface);border:1.5px solid var(--line);color:var(--fg)}
+.btn.danger{background:var(--red);color:#fff}
+.btn.sm{min-height:38px;padding:0 14px;font-size:.92rem}
+.btn.block{width:100%}
+.tag{display:inline-flex;align-items:center;font-family:var(--f-display);font-weight:600;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.p1{color:var(--brand-2);border-color:currentColor;background:transparent}
+:root .tag.p1{color:var(--muted)}
+.tag.p2{color:var(--accent);border-color:var(--accent);background:transparent}
+.tag.hors{border-style:dashed}
+.tag.mine{color:var(--green);border-color:var(--green);background:transparent}
+.fhead .row .tag.mine{color:#8fe0a8;border-color:#8fe0a8}
+.editlist{display:flex;flex-direction:column;gap:6px}
+.editrow{display:flex;gap:6px;align-items:center}
+.editrow input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:42px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--fg)}
+.editrow button{background:none;border:1.5px solid var(--line);border-radius:10px;width:42px;height:42px;display:grid;place-items:center;color:var(--muted);flex:none}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+
+/* Cours */
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.theme{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:var(--shadow)}
+.theme .ti{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.theme h3{font-size:1.05rem}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:13px 14px;min-width:0}
+.item:last-child{border-bottom:none}
+.item .grow{display:flex;flex-direction:column;gap:3px}
+.item .sum{color:var(--muted);font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .chev{color:var(--muted);margin-top:2px}
+.hscroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pill{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;font-size:.92rem;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.pill[aria-pressed="true"]{background:var(--brand-2);border-color:var(--brand-2);color:var(--on-brand)}
+.fhead .row .tag{background:rgba(255,255,255,.08);color:var(--on-brand);border-color:rgba(255,255,255,.3)}
+.fhead .row .tag.p2{color:#ffb487;border-color:#ffb487}
+.resume{font-size:1.02rem;color:var(--on-brand-muted)}
+.toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.toc a{color:var(--on-brand);text-decoration:none;font-weight:600;font-size:.88rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.blk{scroll-margin-top:calc(16px + env(safe-area-inset-top,0px))}
+.blk-h{display:flex;align-items:center;gap:8px;color:var(--fg)}
+.blk-h .icon{color:var(--accent)}
+.steps{list-style:none;padding:0;counter-reset:s;gap:0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 40px;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--brand-2);color:var(--on-brand);font-family:var(--f-mono);font-size:.8rem;font-weight:600;display:grid;place-items:center}
+.bul li::marker{color:var(--accent)}
+.keybox{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.keybox .blk-h .icon{color:var(--amber)}
+.verify{display:flex;gap:10px;border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:0 -4px}
+table{border-collapse:collapse;font-size:.88rem;width:100%;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.05em;font-size:.76rem;color:var(--muted);font-weight:600}
+td{font-variant-numeric:tabular-nums}
+td:first-child{font-weight:600}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.refs .rtnref{font-family:var(--f-mono);font-size:.8rem;background:var(--accent-soft);border:1px solid var(--accent);border-radius:6px;padding:4px 8px;color:var(--accent);font-weight:600}
+.refs span{font-family:var(--f-mono);font-size:.78rem;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--muted)}
+.star[aria-pressed="true"]{color:#ffc34d}
+.star[aria-pressed="true"] svg{fill:#ffc34d;stroke:#ffc34d}
+.empty{text-align:center;padding:24px 16px;color:var(--muted)}
+
+/* Bilan */
+.statusbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--brand-2);color:var(--on-brand)}
+.statusbar .wrap{display:flex;gap:8px;align-items:stretch;padding-block:8px}
+.stat{flex:1;min-width:0;display:flex;flex-direction:column;gap:0;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.08)}
+.stat span{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--on-brand-muted);font-family:var(--f-display);font-weight:600}
+.stat b{font-family:var(--f-mono);font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}
+.stat.due{background:#c0262d;color:#fff}
+.stat.due span{color:#ffe0e0}
+.alert{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;background:var(--red-soft);color:var(--red);border:1.5px solid var(--red)}
+.alert b{display:block}
+.alert p{color:var(--fg);font-size:.9rem}
+.stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.stepper a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:600;text-align:center}
+.stepper i{display:block;width:100%;height:5px;border-radius:3px;background:var(--line)}
+.stepper a.part i{background:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.stepper a.done i{background:var(--accent)}
+.stepper a.done,.stepper a.part{color:var(--fg)}
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0;box-shadow:var(--shadow);scroll-margin-top:calc(70px + env(safe-area-inset-top,0px))}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:64px}
+details.sec>summary::-webkit-details-marker{display:none}
+.badge{width:36px;height:36px;border-radius:10px;background:var(--brand-2);color:var(--on-brand);display:grid;place-items:center;font-family:var(--f-display);font-size:1.25rem;font-weight:700;flex:none}
+.badge.alt{background:var(--accent-soft);color:var(--accent)}
+details.sec>summary .count{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+details.sec>summary .chev{color:var(--muted);transition:transform .15s}
+details.sec[open]>summary .chev{transform:rotate(90deg)}
+.sec-body{padding:2px 16px 18px;display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--line);padding-top:16px}
+.sub{display:flex;flex-direction:column;gap:10px}
+.sub-h{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--brand-2)}
+:root .sub-h{color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.wide{grid-column:1/-1}
+.field label,.lbl{font-size:.84rem;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--fg);width:100%;min-width:0}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:none;background:var(--surface)}
+.field textarea{min-height:76px;resize:vertical}
+.field input.abn{border-color:var(--red);background:var(--red-soft)}
+.unit{position:relative}
+.unit input{padding-right:52px}
+.unit em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:.8rem;color:var(--muted);pointer-events:none}
+.hint{font-size:.76rem;color:var(--muted);display:flex;gap:4px;align-items:center}
+.hint.abn{color:var(--red);font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;min-height:42px;padding:6px 12px;font-size:.92rem;cursor:pointer;background:var(--surface-2);font-weight:500}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.seg label::before{content:"";width:16px;height:16px;border-radius:5px;border:2px solid var(--muted);flex:none}
+.seg label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.seg label:has(input:checked)::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
+.seg.danger label:has(input:checked){border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.seg.danger label:has(input:checked)::before{background:var(--red);border-color:var(--red)}
+.gestes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.gbtn{border:1.5px solid var(--line);background:var(--surface-2);border-radius:10px;min-height:46px;padding:6px 10px;font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:8px;text-align:left}
+.gbtn .icon{color:var(--accent);width:18px;height:18px}
+.timeline{display:flex;flex-direction:column}
+.timeline div{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.timeline div:last-child{border-bottom:none}
+.timeline .mono{color:var(--accent);font-weight:600;min-width:3.4em}
+.linkbtn{background:none;border:none;color:var(--accent);font-weight:700;padding:4px 0;font-size:.9rem;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.help-row{display:flex;flex-wrap:wrap;gap:6px 16px}
+.transmit{font-family:var(--f-mono);font-size:.84rem;line-height:1.55;white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;overflow-x:auto}
+.confirm{border:1.5px solid var(--red);background:var(--red-soft)}
+
+/* Historique */
+.hitem .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+
+/* Navigation */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);z-index:8}
+.tab{flex:1;min-width:0;max-width:200px;background:none;border:none;padding:9px 2px 11px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.8rem;font-weight:600;color:var(--muted);position:relative}
+.tab .icon{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--accent)}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+.tab .cnt{position:absolute;top:5px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:9px;background:var(--brand-2);color:var(--on-brand);font-size:.68rem;display:grid;place-items:center;padding:0 5px;font-family:var(--f-mono)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;z-index:20;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.foot{font-size:.8rem;color:var(--muted);text-align:center;padding-top:8px}
+/* Schéma du corps */
+.bodymap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bodymap figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
+.bodymap figcaption{font-family:var(--f-display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:var(--muted)}
+.bodymap svg{width:100%;max-width:150px;height:auto}
+.bodymap .z{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;cursor:pointer;transition:fill .12s}
+.bodymap .z:hover{fill:var(--accent-soft)}
+.bodymap .z.has{fill:var(--red-soft);stroke:var(--red);stroke-width:2}
+.bodymap .z.sel{fill:var(--accent);stroke:var(--accent)}
+.bodymap .z:focus-visible{outline:none;stroke:var(--accent);stroke-width:3}
+.bodymap text{font-family:var(--f-mono);font-size:9px;fill:var(--red);font-weight:600;pointer-events:none}
+.bodymap .side{font-family:var(--f-body);font-size:7px;fill:var(--muted);font-weight:500}
+.picker{border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;font-size:.9rem}
+/* Minuteur RCP */
+.rcpbar{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:7;background:#c0262d;color:#fff}
+.rcpbar .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
+.rcpbar b{font-family:var(--f-mono);font-size:1.2rem}
+.rcpbar .grow span{display:block;font-size:.78rem;opacity:.9}
+.rcpbar button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:9px;min-height:38px;padding:0 12px;font-weight:700}
+.rcpbar.flash{animation:flash 1s steps(2) 6}
+@keyframes flash{50%{background:#fff;color:#c0262d}}
+body.has-rcp .toast{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+body.has-rcp main.wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.bigtimer{font-family:var(--f-mono);font-size:3.4rem;font-weight:600;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+/* Outils */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contact{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.contact:last-child{border-bottom:none}
+.contact .num{font-family:var(--f-mono);font-size:1.35rem;font-weight:600;color:var(--accent);min-width:2.6em}
+.contact a.btn{text-decoration:none}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:11px;overflow:hidden}
+.seg3 button{border:none;background:var(--surface);min-height:44px;font-weight:600;border-right:1px solid var(--line)}
+.seg3 button:last-child{border-right:none}
+.seg3 button[aria-pressed="true"]{background:var(--brand-2);color:var(--on-brand)}
+.qr{background:#fff;padding:10px;border-radius:12px;align-self:center;width:200px;max-width:100%}
+.qr svg{display:block;width:100%;height:auto}
+.urlbox{font-family:var(--f-mono);font-size:.8rem;word-break:break-all;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px}
+/* Nombreuses victimes */
+:root{--t-noir:#1d1d1f;--t-rouge:#d42a2a;--t-jaune:#f0c419;--t-vert:#2f9a4c}
+.tri{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tri button{border:none;border-radius:12px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-weight:700;box-shadow:var(--shadow)}
+.tri button b{font-family:var(--f-mono);font-size:1.9rem;line-height:1}
+.tri button span{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.tri .noir{background:var(--t-noir);outline:1px solid #555}.tri .rouge{background:var(--t-rouge)}.tri .jaune{background:var(--t-jaune);color:#1d1d1f}.tri .vert{background:var(--t-vert)}
+.vic{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.vic:last-child{border-bottom:none}
+.vnum{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;color:#fff}
+.vnum.noir{background:var(--t-noir)}.vnum.rouge{background:var(--t-rouge)}.vnum.jaune{background:var(--t-jaune);color:#1d1d1f}.vnum.vert{background:var(--t-vert)}
+.vic .field input,.vic .field select{min-height:40px;padding:6px 10px}
+.crit{display:grid;grid-template-columns:14px 1fr;gap:6px 10px;align-items:start;font-size:.92rem}
+.crit i{width:14px;height:14px;border-radius:4px;margin-top:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div id="app"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="rcpbar" id="rcpbar" hidden></div>
+<nav class="tabs" aria-label="Navigation principale">
+  <button class="tab" data-tab="cours"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4.5h6a3 3 0 0 1 3 3V20a2 2 0 0 0-2-2H4z"/><path d="M20 4.5h-6a3 3 0 0 0-3 3V20a2 2 0 0 1 2-2h7z"/></svg>Cours</button>
+  <button class="tab" data-tab="bilan"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM12 10.5v6M9 13.5h6"/></svg>Bilan</button>
+  <button class="tab" data-tab="outils"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Outils</button>
+  <button class="tab" data-tab="docs"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Docs</button>
+  <button class="tab" data-tab="hist"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historique<span class="cnt" id="hcnt" hidden></span></button>
+</nav>
+
+<script>
+/* Fiches de cours : injectées par build.py depuis /contenu/fiches-cours-pse.json */
+const FICHES_BASE = [{"id": "bilan-4-regards", "titre": "Le bilan en 4 regards", "theme": "Bilans", "niveau": "PSE 1", "mots_cles": ["bilan", "4 regards", "premier regard", "deuxième regard", "troisième regard", "quatrième regard", "chronologie", "ce qui tue en premier"], "resume": "Le bilan recueille les informations sur la situation et la victime tout au long de l'intervention. Il suit 4 regards successifs et 3 principes.", "methode": ["Principes : du global vers le détail ; traiter en priorité ce qui tue en premier ; cercles de contrôle continus (évaluer, agir, contrôler, réévaluer).", "1er regard (situation) : que s'est-il passé ? informations de départ correctes ? danger immédiat ? combien de victimes ? moyens suffisants ? Protéger, demander les renforts sans délai.", "2e regard (vers la victime) : âge, position, conscience ; menaces vitales : hémorragie externe grave, voies aériennes obstruées ou menacées, absence de réaction sans respiration ou respiration anormale ; plainte principale ; position adaptée, stabilisation du rachis cervical si traumatisme suspecté.", "3e regard (au contact) : évaluation successive des 3 fonctions vitales (respiratoire, circulatoire, neurologique) ; geste de secours dès qu'une détresse est trouvée, avis médical.", "4e regard (compléter) : interrogatoire (mécanisme ou histoire de la maladie, plaintes PQRST, antécédents MHTA + facteurs de risque), examen de la tête aux pieds, mesure des paramètres (FR, SpO2, FC, PA systématiques ; glycémie, température selon contexte), scores (douleur, EVDA/Glasgow, FAST, surface brûlée).", "La surveillance débute dès le 2e regard ; tout est transmis au médecin régulateur sans interpréter."], "points_cles": ["Toute détresse vitale constatée = avis médical ou demande de renfort, en parallèle des gestes.", "Les signes cliniques priment sur les mesures des appareils."], "fiches_rtn": ["04AC01", "04PR01", "04PR02", "04PR03", "04PR04"], "a_verifier": []}, {"id": "bilan-interrogatoire", "titre": "Interrogatoire : PQRST et MHTA", "theme": "Bilans", "niveau": "PSE 1", "mots_cles": ["PQRST", "MHTA", "antécédents", "plainte", "douleur", "interrogatoire", "mécanisme", "4e regard"], "resume": "Au 4e regard, l'interrogatoire commence par le mécanisme (ou l'histoire de la maladie), analyse les plaintes avec PQRST puis recherche les antécédents avec MHTA.", "methode": ["Mécanisme : traumatisme (nature, intensité, éléments particuliers : casque, ceinture, place dans le véhicule) ; atteinte circonstancielle (événement déclencheur, durée d'immersion ou d'exposition, produit toxique et voie) ; maladie (apparition récente ou aggravation d'une maladie connue).", "P : Provoqué par (facteur déclencheur ou qui améliore).", "Q : Qualité (comment la victime décrit la douleur ou la gêne).", "R : Région (localisation, irradiation).", "S : Sévérité (intensité ressentie, échelle 0 à 10).", "T : Temporalité (depuis quand, à quel moment, première fois ?).", "M : antécédents Médicaux et chirurgicaux ; H : Hospitalisations ; T : Traitements en cours et changements récents ; A : Allergies ; plus les facteurs de risque (tabac, sédentarité, surpoids, stress)."], "points_cles": ["Suspicion de violence ou de tentative de suicide : formuler clairement la problématique si elle n'est pas exprimée."], "fiches_rtn": ["04PR04", "04FT16"], "a_verifier": []}, {"id": "valeurs-normales", "titre": "Valeurs normales des paramètres", "theme": "Bilans", "niveau": "PSE 1", "mots_cles": ["valeurs normales", "fréquence respiratoire", "fréquence cardiaque", "SpO2", "saturation", "pression artérielle", "TRC", "glycémie", "Glasgow", "EVDA", "AVPU", "constantes", "paramètres"], "resume": "Repères de normalité utilisés au 4e regard et pendant la surveillance.", "tableau": {"colonnes": ["Paramètre", "Adulte", "Enfant", "Nourrisson", "Nouveau-né"], "lignes": [["Fréquence respiratoire (mvt/min)", "12 à 20", "20 à 30", "30 à 40", "40 à 60"], ["Fréquence cardiaque (bpm)", "60 à 100", "70 à 140", "100 à 160", "120 à 160"], ["SpO2", "94 à 100 %", "94 à 100 %", "94 à 100 %", "-"], ["Pression artérielle", "autour de 100 / 80 mmHg (repos, éveillé)", "pas de valeur de référence : transmettre", "pas de valeur de référence", "-"], ["Temps de recoloration cutanée", "< 2 s", "< 2 s", "< 2 s", "-"]]}, "methode": ["Respiration normale : silencieuse, sans effort, symétrique, un mouvement environ toutes les 5 s chez l'adulte (3 à 4 s chez l'enfant), pas de pause de plus de 6 s.", "Recherche de la respiration chez une victime qui a perdu connaissance : 10 secondes au plus, voies aériennes libérées.", "Pouls : carotidien chez l'adulte et l'enfant, fémoral chez le nourrisson, 10 secondes au plus.", "TRC : comprimer 3 secondes le lit de l'ongle, relâcher, mesurer le temps de recoloration.", "Glycémie : sucre si < 0,6 g/l (< 60 mg/dl ou < 3,3 mmol/l). Toujours transmettre avec l'unité.", "Conscience : EVDA (Éveillé, Voix, Douleur, Aréactif) ; stimulation douloureuse uniquement par pression à la base d'un ongle. Glasgow de 3 à 15, normal > 12."], "points_cles": ["Fumées et monoxyde de carbone faussent la SpO2 avec des valeurs rassurantes à tort.", "Vernis, extrémités froides, agitation : mesure SpO2 non fiable."], "fiches_rtn": ["04FT07", "04FT08", "04FT09", "04FT10", "04FT12", "04FT13"], "a_verifier": ["Le texte source écrit « < 3,3 mmol/ml » pour la glycémie ; l'unité correcte est mmol/l (coquille probable)."]}, {"id": "surveillance-transmission", "titre": "Surveillance et transmission du bilan", "theme": "Bilans", "niveau": "PSE 1", "mots_cles": ["surveillance", "transmission", "médecin régulateur", "bilan radio", "renfort", "5 minutes", "15 minutes"], "resume": "La surveillance suit l'évolution de la victime du 2e regard jusqu'au relais. La transmission est concise, complète, structurée et chronologique.", "methode": ["Surveillance : paramètres renouvelés toutes les 5 minutes en cas de détresse vitale, sinon toutes les 10 à 15 minutes ; adapter les gestes à tout changement d'état.", "Besoin immédiat de renfort : nature de l'intervention, moyens sur place, moyens demandés, correction des informations de départ.", "Détresse vitale : demande sans délai de moyen médical en précisant la nature de l'intervention, le motif (la ou les détresses), le sexe et l'âge ; bilan complet ensuite.", "Pas de détresse vitale : après le 4e regard, transmettre le motif réel, le sexe et l'âge, la plainte principale, le résultat du bilan et les gestes entrepris.", "Transmettre aussi à l'équipe de renfort et à l'équipe qui assure la continuité des soins."], "points_cles": ["Transmettre les éléments sans les interpréter."], "fiches_rtn": ["04PR05", "04PR06"], "a_verifier": []}, {"id": "hemorragie-externe", "titre": "Hémorragie externe", "theme": "Urgences vitales", "niveau": "PSE 1", "mots_cles": ["hémorragie", "saignement", "compression", "pansement compressif", "garrot", "hémostatique", "gaze", "sang"], "resume": "Perte de sang par une plaie qui ne s'arrête pas spontanément et imbibe un mouchoir en quelques secondes. Menace la vie immédiatement : la FC monte puis la pression s'effondre (détresse circulatoire, arrêt cardiaque).", "signes": ["Évidente au 2e regard", "Parfois masquée par la position ou un vêtement absorbant, découverte au 4e regard"], "methode": ["Gants (à défaut, main dans un sac plastique), sans retarder le geste.", "Constater l'hémorragie en écartant les vêtements.", "Faire comprimer immédiatement par la victime, ou comprimer soi-même ; maintenir.", "Allonger la victime (retarde la détresse circulatoire).", "Pansement compressif si la compression manuelle est efficace, pour se libérer.", "Compression inefficace ou impossible : garrot si zone garrotable, gaze imbibée d'hémostatique si zone non garrotable.", "Rassurer, réchauffer, protéger du froid ; poursuivre le bilan, surveiller l'efficacité et les signes de détresse circulatoire."], "points_cles": ["Compression impossible : nombreuses victimes, catastrophe, violence collective, nombreuses lésions, plaie inaccessible, corps étranger, os visible.", "Fracture ouverte ou corps étranger : ne pas y toucher ; garrot si saignement massif."], "fiches_rtn": ["05AC02", "05PR01", "05FT02", "05FT03", "05FT05"], "a_verifier": []}, {"id": "garrot", "titre": "Garrot", "theme": "Urgences vitales", "niveau": "PSE 1", "mots_cles": ["garrot", "tourniquet", "hémorragie membre", "heure de pose", "garrot improvisé"], "resume": "Arrête une hémorragie d'un membre en interrompant totalement la circulation en aval. Uniquement aux membres supérieurs ou inférieurs.", "methode": ["Indications : compression directe inefficace ou impossible, ou situation particulière (catastrophe, isolement, contexte militaire).", "Préférer un garrot industriel ; jamais de garrot élastique de prise de sang.", "Position : à quelques centimètres de la plaie (idéalement 5 à 7 cm), entre la plaie et la racine du membre, jamais sur une articulation.", "Garrot improvisé : lien non élastique de 3 à 5 cm de large et au moins 1,50 m, deux tours, nœud, barre de 10 à 20 cm, deux nœuds, tourner jusqu'à l'arrêt du saignement, fixer la barre.", "Noter lisiblement l'heure de pose et la transmettre.", "Si le saignement persiste : resserrer, puis second garrot entre le premier et la racine du membre et/ou gaze hémostatique."], "points_cles": ["Ne se desserre que sur ordre d'un médecin.", "Impossible au cou, au pli de l'aine, au creux axillaire : compression manuelle ou pansement compressif avec contre-appui.", "Victime recouverte : vérifier régulièrement l'efficacité."], "fiches_rtn": ["05FT04"], "a_verifier": []}, {"id": "hemorragie-exteriorisee", "titre": "Hémorragie extériorisée (nez, bouche, oreille, autres)", "theme": "Urgences vitales", "niveau": "PSE 1", "mots_cles": ["saignement de nez", "épistaxis", "oreille", "bouche", "vaginal", "hémorragie extériorisée", "orifice naturel"], "resume": "Saignement interne qui sort par un orifice naturel. Il peut être le premier signe d'une maladie ou d'un traumatisme grave.", "methode": ["Nez (choc minime) : asseoir, tête penchée en avant, jamais allongé ; se moucher vigoureusement ; comprimer les deux narines 10 minutes sans relâcher.", "Nez : avis médical si le saignement ne s'arrête pas ou récidive, survient après une chute ou un coup, ou si la victime prend des médicaments qui font saigner.", "Nez ou face après choc violent : conduite à tenir du traumatisme de la face.", "Oreille : conduite à tenir du traumatisme du crâne.", "Bouche : allonger sur le côté, de préférence strictement à plat ; demi-assis si elle ne le supporte pas ou en détresse respiratoire.", "Vaginal : allonger (sur le côté gauche si grossesse visible), noter la couleur, rechercher grossesse et antécédents, protections absorbantes.", "Autres : allonger, protections absorbantes. Dans tous les cas, surveiller la circulation."], "points_cles": ["Saignement par le nez ou l'oreille après un choc : penser fracture du crâne."], "fiches_rtn": ["05AC03", "05PR02"], "a_verifier": []}, {"id": "obstruction-voies-aeriennes", "titre": "Obstruction des voies aériennes", "theme": "Urgences vitales", "niveau": "PSE 1", "mots_cles": ["étouffement", "obstruction", "OVA", "claques dans le dos", "Heimlich", "compressions abdominales", "compressions thoraciques", "corps étranger", "fausse route"], "resume": "Gêne ou arrêt brutal du passage de l'air par un corps étranger. Totale, elle mène en quelques minutes à la perte de connaissance puis à l'arrêt cardiaque.", "signes": ["Partielle : la victime parle, crie, tousse, respire (parfois bruyamment).", "Totale : ne peut plus parler, crier, tousser ; bouche ouverte, agitation, devient rapidement bleue."], "methode": ["Demander si elle s'étouffe et de tousser.", "Partielle : encourager la toux, surveiller son efficacité et la fatigue.", "Totale : laisser dans sa position (debout ou assise), 1 à 5 claques dans le dos.", "Puis 1 à 5 compressions si inefficace : abdominales chez l'adulte et l'enfant ; thoraciques chez le nourrisson, la personne obèse ou la femme enceinte (abdomen impossible à encercler), la personne alitée.", "Répéter le cycle ; arrêter dès toux efficace, cris ou pleurs, reprise de la respiration ou rejet du corps étranger.", "Après succès : position d'attente confortable, desserrer les vêtements, surveiller la respiration, avis médical systématique.", "Perte de connaissance : accompagner au sol et débuter la RCP."], "points_cles": ["Avis médical même après succès : fragments possibles dans les poumons, lésions internes dues aux compressions."], "fiches_rtn": ["05AC04", "05PR03", "05FT07", "05FT08", "05FT09"], "a_verifier": []}, {"id": "arret-cardiaque", "titre": "Arrêt cardiaque et RCP", "theme": "Urgences vitales", "niveau": "PSE 1", "mots_cles": ["arrêt cardiaque", "ACR", "RCP", "massage cardiaque", "compressions thoraciques", "insufflations", "30/2", "15/2", "DAE", "défibrillateur", "réanimation", "gasp", "respiration agonique"], "resume": "Le cœur ne fonctionne plus ou de façon anarchique. Sans geste, lésions cérébrales en quelques minutes chez l'adulte (survie quasi nulle vers 8 minutes), en quelques secondes chez l'enfant. Chaque minute gagnée pour le DAE augmente la survie d'environ 10 %.", "signes": ["Ne répond pas, ne réagit pas.", "Pas de mouvement ventilatoire, ou respiration agonique (≤ 6 mvts/min, bruyante, anarchique).", "Parfois brefs mouvements saccadés ressemblant à des convulsions.", "Pouls non systématique : si recherché, en même temps que la respiration, 10 s maximum. Doute = RCP."], "methode": ["Retirer un corps étranger visible et accessible dans la bouche.", "Débuter immédiatement la RCP : adulte 30 compressions / 2 insufflations ; enfant et nourrisson 15 / 2.", "Compressions : 100 à 120 par minute, appui vertical, relâchement complet, temps de compression = temps de relâchement.", "Profondeur : adulte environ 5 cm sans dépasser 6 cm (talon de la main, moitié inférieure du sternum) ; enfant 1/3 du thorax soit environ 5 cm (une main) ; nourrisson 1/3 soit environ 4 cm (deux pouces).", "Le plus tôt possible : DAE et oxygène par insufflation, en interrompant le moins possible le massage.", "Reprendre la RCP immédiatement après le choc ou l'absence de choc, sans attendre la voix du DAE.", "À 2 sans DAE : un masse, l'autre va chercher un DAE et demande le renfort médical. À 2 avec DAE : un masse, l'autre pose le DAE puis demande le renfort après la 1re analyse. À 3 ou plus : alerte, RCP et DAE simultanés.", "Se relayer au massage à chaque analyse ou toutes les 2 minutes ; un intervenant peut être « coach ».", "Poitrine qui ne se soulève pas après 2 insufflations : penser obstruction, vérifier la bouche après chaque cycle.", "Pouls perçu mais respiration absente ou ≤ 6 : insufflations seules (adulte et enfant 10/min, nourrisson 20/min, nouveau-né 30/min)."], "points_cles": ["Signes de vie (respire efficacement, bouge, ouvre les yeux) : arrêter, garder allongé strictement, bilan depuis le 2e regard, prêt à reprendre (récidive fréquente).", "Insufflations impossibles : compressions seules en continu.", "DAE : électrodes en position adulte au-delà de 25 kg ; position nourrisson et enfant de moins de 25 kg selon le schéma.", "Penser au témoin qui a commencé la RCP : le rassurer et valoriser son geste."], "fiches_rtn": ["05AC05", "05PR04", "05PR05", "05FT10", "05FT16"], "a_verifier": ["Position exacte des électrodes chez l'enfant de moins de 25 kg (schéma du PDF, non lisible en texte)."]}, {"id": "perte-de-connaissance", "titre": "Perte de connaissance (victime qui respire)", "theme": "Urgences vitales", "niveau": "PSE 1", "mots_cles": ["inconscient", "perte de connaissance", "PLS", "position latérale de sécurité", "coma", "voies aériennes"], "resume": "La victime ne répond pas, ne réagit pas, mais respire. Risque d'obstruction des voies aériennes par la langue ou les vomissements.", "methode": ["Non traumatique : PLS à un secouriste (côté gauche pour la femme enceinte ou la victime obèse).", "Traumatique ou origine inconnue : laisser sur le dos, maintien de tête à deux mains, voies aériennes libres en permanence ; PLS à deux secouristes uniquement sur indication médicale.", "Si besoin : oxygène en inhalation, aspiration des sécrétions.", "Protéger du froid, de la chaleur, des intempéries.", "Surveiller la conscience et la respiration ; avis médical."], "points_cles": ["Avant une PLS à deux, palpation sommaire pour choisir le côté de retournement."], "fiches_rtn": ["05AC06", "05PR06", "05PR07", "05FT17", "05FT18"], "a_verifier": []}, {"id": "detresse-respiratoire", "titre": "Détresse respiratoire", "theme": "Détresses et malaises", "niveau": "PSE 1", "mots_cles": ["détresse respiratoire", "difficulté à respirer", "essoufflement", "cyanose", "tirage", "SpO2 basse", "oxygène", "demi-assis", "étouffe"], "resume": "Atteinte de la fonction respiratoire qui peut vite toucher les autres fonctions vitales. Causes : obstruction, asthme, traumatisme du thorax, fumées ou caustiques.", "signes": ["Confusion, somnolence, agitation, anxiété ; refuse de s'allonger, cherche à rester assise.", "« J'étouffe », ne peut plus parler, se tient la poitrine.", "Sifflement, gargouillements, râles ; tirage, balancement thoraco-abdominal ; battement des ailes du nez chez l'enfant.", "Sueurs sans effort ni fièvre, cyanose (doigts, lobes d'oreilles, lèvres).", "FR souvent > 30/min ; SpO2 < 94 % (< 89 % chez l'insuffisant respiratoire chronique).", "En cours de constitution : FR qui accélère et SpO2 qui baisse aux mesures répétées."], "methode": ["Traiter d'abord la cause évidente (obstruction totale par exemple).", "Victime consciente : position la plus confortable, proposer assise ou demi-assise.", "Desserrer les vêtements.", "Oxygène en inhalation adapté à la SpO2 ; sans valeur de SpO2, poursuivre jusqu'à l'avis médical.", "Protéger du froid, de la chaleur ; surveiller la ventilation ; avis médical rapide."], "points_cles": ["Toute victime qui a perdu connaissance et respire est à haut risque de détresse respiratoire."], "fiches_rtn": ["05AC07", "05PR08"], "a_verifier": []}, {"id": "detresse-circulatoire", "titre": "Détresse circulatoire", "theme": "Détresses et malaises", "niveau": "PSE 1", "mots_cles": ["détresse circulatoire", "choc", "pâleur", "marbrures", "sueurs froides", "pouls rapide", "hypotension", "TRC", "allonger"], "resume": "Atteinte de la fonction circulatoire : cœur défaillant (infarctus), perte de volume (hémorragie, déshydratation, brûlure étendue) ou vaisseaux dilatés (allergie grave, intoxication).", "signes": ["Agitation, angoisse, parfois somnolence.", "Pâleur (extrémités, paupière inférieure, lèvres), marbrures surtout aux genoux, sueurs froides.", "Pouls radial imperceptible, pouls carotidien rapide.", "TRC > 2 s ; FC > 120 ou < 40 au repos ; PA systolique < 90 mmHg ou baisse de plus de 30 % chez l'hypertendu.", "En cours de constitution : vertiges en position assise ou debout, soif, pouls qui accélère, TRC qui s'allonge, PA qui se pince puis chute."], "methode": ["Arrêter la cause évidente (hémorragie externe).", "Victime consciente : allonger en position horizontale.", "Oxygène en inhalation adapté à la SpO2 (sans valeur, jusqu'à l'avis médical).", "Réchauffer et protéger.", "Surveiller conscience, FC, PA ; avis médical rapide."], "points_cles": ["Risque majeur d'arrêt cardiaque brutal lors de toute mobilisation (relevage, brancardage)."], "fiches_rtn": ["05AC08", "05PR09"], "a_verifier": []}, {"id": "detresse-neurologique", "titre": "Détresse neurologique", "theme": "Détresses et malaises", "niveau": "PSE 1", "mots_cles": ["détresse neurologique", "conscience", "somnolence", "désorientation", "paralysie", "pupilles", "convulsions", "EVDA", "Glasgow"], "resume": "Atteinte de la fonction neurologique : traumatisme de la tête, AVC, intoxication, hypoglycémie.", "signes": ["Ne répond pas, n'exécute pas d'ordre simple (2e regard).", "Somnolence, réponses lentes, désorientation, ne parle plus.", "Paralysie d'un membre, perte de la vue, asymétrie du visage, pupilles inégales ou aréactives, convulsions.", "N'est plus réactive à la voix (EVDA : D ou A) = détresse neurologique.", "En cours de constitution : conscience qui se dégrade, perte de connaissance passagère ou amnésie, trouble de la parole isolé."], "methode": ["Victime consciente : allonger.", "Oxygène en inhalation si nécessaire.", "Glycémie capillaire : l'hypoglycémie se corrige rapidement.", "Protéger, surveiller l'état neurologique, avis médical rapide."], "points_cles": ["Signes d'AVC intermittents : un score FAST peut révéler la détresse."], "fiches_rtn": ["05AC09", "05PR10"], "a_verifier": []}, {"id": "malaise", "titre": "Malaise et aggravation de maladie", "theme": "Détresses et malaises", "niveau": "PSE 1", "mots_cles": ["malaise", "je me sens mal", "vagal", "orthostatique", "maladie", "traitement", "sucre", "position d'attente"], "resume": "Sensation pénible d'un trouble de l'organisme sans cause identifiée par la victime. Bénin (disparaît au repos) ou grave (signes intenses qui persistent ou se répètent, évolution possible vers une détresse).", "signes": ["Gravité : sensation de froid, pâleur intense, difficulté à respirer, paralysie même transitoire, difficulté à parler, bouche déformée, peau très chaude ou très froide.", "Plaintes : angoisse, douleur thoracique ou abdominale inhabituelle, faiblesse brutale, troubles visuels, nausées, vertiges, maux de tête intenses et récents.", "Examen : FC > 120 ou < 40, FR > 20, cyanose, tremblements, désorientation."], "methode": ["Soustraire aux facteurs déclenchants.", "Position d'attente sans délai : allongée ; assise si difficulté à respirer ; sinon la position où elle se sent le mieux.", "Desserrer les vêtements ; aider à prendre son traitement prescrit ou du sucre, à sa demande ou celle des secours.", "Rassurer, garder au calme, protéger.", "Transmettre pour avis médical, surveiller l'évolution.", "Malaise vagal connu (étourdissement, nausées, sueurs, points noirs) : faire réaliser les manœuvres physiques."], "points_cles": ["Signes infectieux : mesures barrières et isolement."], "fiches_rtn": ["06AC01", "06PR01", "06FT01", "06FT02", "06FT03"], "a_verifier": []}, {"id": "douleur-thoracique", "titre": "Douleur thoracique (non traumatique)", "theme": "Détresses et malaises", "niveau": "PSE 2", "mots_cles": ["douleur thoracique", "infarctus", "poitrine", "serrement", "douleur en étau", "embolie", "ECG", "cœur", "angine de poitrine"], "resume": "Douleur aiguë du thorax au repos ou à l'effort. Causes graves : infarctus (risque de fibrillation et d'arrêt cardiaque), dissection aortique, embolie pulmonaire, pneumothorax.", "signes": ["Douleur en étau, en coup de poignard, poids, brûlure, ou augmentée par la respiration.", "Siège et irradiation : centre de la poitrine, côté, dos ; cou, mâchoire, épaules, bras, creux de l'estomac.", "Signes associés de gravité : malaise avec pâleur et sueurs, nausées, vomissements, détresse vitale.", "Contexte : voyage en avion, alitement, plâtre, post-accouchement ; antécédents cardiaques ou de phlébite ; facteurs de risque (tabac, contraception orale + tabac, diabète, HTA, cholestérol, obésité)."], "methode": ["Conduite à tenir du malaise : position la mieux tolérée, repos strict.", "S'assurer qu'un DAE est à proximité.", "Préciser PQRST, durée, mode d'installation.", "Réaliser un ECG si habilité ; avis médical ; aider à prendre son traitement si nécessaire."], "points_cles": [], "fiches_rtn": ["06AC02", "06PR02"], "a_verifier": []}, {"id": "avc", "titre": "Accident vasculaire cérébral (AVC)", "theme": "Détresses et malaises", "niveau": "PSE 2", "mots_cles": ["AVC", "AIT", "FAST", "paralysie", "bouche déformée", "trouble de la parole", "attaque cérébrale", "hémiplégie", "unité neuro-vasculaire"], "resume": "Déficit neurologique soudain d'origine vasculaire : obstruction d'une artère (85 %, traitement efficace s'il est précoce) ou hémorragie. L'AIT a les mêmes signes, moins d'une heure, et présente les mêmes risques.", "signes": ["FAST, toujours rechercher : Face (bouche déformée, grimace asymétrique), Arm (un bras retombe, bras tendus 10 s yeux fermés), Speech (difficulté à répéter une phrase), Time (avis médical immédiat).", "Aussi : perte de vision, mal de tête brutal et inhabituel, perte d'équilibre, chutes inexpliquées ; perte de connaissance ou déficit d'une moitié du corps."], "methode": ["Conduite à tenir du malaise ; allonger strictement à plat, ou PLS si nausées ou vomissements.", "Glycémie capillaire obligatoire : une hypoglycémie peut simuler un AVC.", "Noter l'heure d'apparition des signes et l'heure où la victime a été vue normale pour la dernière fois.", "Rechercher signes identiques dans les 24 h, convulsions, fièvre, autonomie habituelle, facteurs de risque, anticoagulants, chirurgie récente, pacemaker ou contre-indication à l'IRM.", "Avis médical immédiat ; surveiller signes, conscience, respiration ; garder la même position pendant le transport."], "points_cles": ["Signes passagers = même gravité, même conduite à tenir."], "fiches_rtn": ["06AC03", "06PR03", "04FT12"], "a_verifier": []}, {"id": "crise-convulsive", "titre": "Crise convulsive généralisée", "theme": "Détresses et malaises", "niveau": "Hors tronc commun PSE (fiche RTN)", "mots_cles": ["convulsions", "épilepsie", "crise", "convulsion fébrile", "nourrisson fièvre", "état de mal"], "resume": "Perturbation électrique cérébrale avec perte de connaissance et secousses de tout le corps. Causes : épilepsie, traumatisme crânien, hypoglycémie, toxiques, fièvre chez le nourrisson, début d'arrêt cardiaque.", "signes": ["Perte brutale de connaissance, chute, raideur, secousses rythmées, yeux révulsés, hypersalivation, morsure de langue ; en général moins de 5 minutes.", "Après : reste sans connaissance quelques minutes, respiration bruyante, perte d'urine, puis hébétée et amnésique.", "Crises enchaînées = état de mal convulsif, urgence médicale."], "methode": ["Début : allonger au sol, écarter les personnes.", "Pendant : protéger la tête (vêtement plié), écarter les objets, ne rien mettre dans la bouche, ne jamais contraindre les mouvements.", "Après : libérer les voies aériennes, vérifier la respiration (PLS si inconsciente et respire), glycémie capillaire, rassurer au réveil.", "Noter l'heure de début et la durée ; rechercher des traumatismes ; transmettre.", "Nourrisson : prendre la température, refroidissement actif, bilan transmis systématiquement."], "points_cles": [], "fiches_rtn": ["06AC04", "06PR04"], "a_verifier": ["Fiche sans marque PSE 1 ou 2 dans le sommaire RTN : à confirmer si elle fait partie du programme suivi."]}, {"id": "asthme", "titre": "Crise d'asthme", "theme": "Détresses et malaises", "niveau": "Hors tronc commun PSE (fiche RTN)", "mots_cles": ["asthme", "spray", "Ventoline", "sifflement", "bronches", "aérosol"], "resume": "Détresse respiratoire par rétrécissement brutal des petites bronches chez un asthmatique. Déclencheurs : allergènes, fumée, pollution, effort, infection, aspirine, stress.", "signes": ["Légère : gêne modérée, FR peu modifiée.", "Grave : angoisse, agitation, refuse de s'allonger, ne peut pas parler, sifflement à l'expiration."], "methode": ["Conduite à tenir du malaise, position assise.", "Soustraire au facteur déclenchant ; aider à prendre son traitement (aérosol doseur).", "Oxygène en inhalation si nécessaire.", "Avis médical dans tous les cas ; surveiller la respiration ; même position pendant le transport."], "points_cles": ["Sans prise en charge rapide : perte de connaissance puis arrêt cardiaque possibles."], "fiches_rtn": ["06AC05", "06PR05"], "a_verifier": ["Fiche sans marque PSE 1 ou 2 dans le sommaire RTN."]}, {"id": "hypoglycemie", "titre": "Malaise hypoglycémique", "theme": "Détresses et malaises", "niveau": "Hors tronc commun PSE (fiche RTN)", "mots_cles": ["hypoglycémie", "diabète", "diabétique", "sucre", "glycémie", "insuline", "0,6 g/l", "3,3 mmol/l"], "resume": "Manque de sucre dans le sang (< 0,6 g/l, < 60 mg/dl, < 3,3 mmol/l), surtout chez le diabétique (repas inadapté, effort inhabituel, excès de traitement), mais aussi à l'effort à jeun.", "signes": ["Perte de connaissance, convulsions, trouble du comportement (agitation, agressivité, ébriété sans alcool), sueurs abondantes, pâleur, signes pouvant évoquer un AVC.", "Plaintes : faim, fatigue, mal de tête, palpitations, tremblements."], "methode": ["Perte de connaissance : conduite à tenir adaptée, glycémie au 4e regard, avis médical avec le résultat.", "Consciente, réveillée, capable d'avaler, et glycémie basse ou cause inconnue : sucre en morceaux ou en poudre (adulte 4 morceaux ou cuillères à café ; enfant 2 à 3), à défaut jus d'orange, miel, bonbons au sucrose.", "Avis médical si pas d'amélioration rapide ou en cas de doute.", "Pas d'amélioration 15 minutes après : seconde dose de sucre possible."], "points_cles": ["Toujours transmettre la glycémie avec son unité : le chiffre change complètement selon l'unité."], "fiches_rtn": ["06AC06", "06PR06", "04FT13"], "a_verifier": ["Fiche sans marque PSE 1 ou 2 dans le sommaire RTN."]}, {"id": "allergie-grave", "titre": "Réaction allergique grave (anaphylaxie)", "theme": "Détresses et malaises", "niveau": "Hors tronc commun PSE (fiche RTN)", "mots_cles": ["allergie", "anaphylaxie", "œdème de Quincke", "adrénaline", "auto-injecteur", "Anapen", "Epipen", "urticaire", "choc anaphylactique"], "resume": "Réaction généralisée brutale à un allergène (aliment, venin, médicament, pollen) touchant les voies aériennes ou la circulation, pouvant mener rapidement à l'arrêt cardiaque.", "signes": ["Respiratoire : souffle court, sifflement, ou œdème de Quincke (gonflement du visage, des lèvres, de la langue, de la gorge, voix rauque).", "Circulatoire : pouls rapide et faible, chute de la PA.", "4e regard : plaques rouges généralisées, démangeaisons, douleurs abdominales, diarrhée, vomissements."], "methode": ["Conduite à tenir du malaise ; supprimer le contact avec l'allergène s'il est connu.", "Avec détresse et traitement personnel : administrer l'auto-injecteur à la demande de la victime ou du médecin régulateur, avis médical immédiat, surveiller.", "Pas d'amélioration ou récidive dans les 5 minutes : seconde injection possible, nouvel avis si possible.", "Sans détresse : avis médical ; le régulateur peut demander l'adrénaline même sans détresse."], "points_cles": [], "fiches_rtn": ["06AC07", "06PR07"], "a_verifier": ["Fiche sans marque PSE 1 ou 2 dans le sommaire RTN."]}, {"id": "brulures", "titre": "Brûlures", "theme": "Traumatismes", "niveau": "PSE 1", "mots_cles": ["brûlure", "cloque", "phlyctène", "refroidir", "arroser", "eau", "brûlure chimique", "brûlure électrique", "inhalation", "fumées", "Wallace", "brûlé"], "resume": "Lésion de la peau, des voies aériennes ou digestives, évolutive sans action immédiate. Risques : détresse circulatoire (brûlure étendue) ou respiratoire (visage, cou, fumées), douleur, infection.", "signes": ["Simple : rougeur chez l'adulte, ou cloque de surface inférieure à la moitié de la paume de la victime.", "Grave : cloques au-delà de la moitié de la paume ; aspect blanchâtre, cireux ou noirâtre (souvent indolore) ; brûlure circulaire (cou, membre) ; visage, cou, mains, articulations, orifices naturels ; rougeur étendue chez l'enfant ; origine chimique, électrique ou radiologique.", "Étendue : la main entière de la victime (paume et doigts) = 1 % de sa surface corporelle ; règle de Wallace chez l'adulte.", "Voies aériennes : traces noires aux narines, à la bouche, langue, toux ou crachats noirs, voix rauque."], "methode": ["Soustraire à la cause, se protéger.", "Thermique : refroidir immédiatement à l'eau courante tempérée, à faible pression, au moins 10 minutes (idéalement 20), en retirant vêtements non adhérents et bijoux.", "Conditions du refroidissement : brûlure de moins de 30 minutes, victime consciente, sans détresse circulatoire, surface < 20 % chez l'adulte ou < 10 % chez l'enfant et le nourrisson. À défaut d'eau : compresses de gel d'eau.", "Grave : avis médical dès le début de l'arrosage ; ensuite position d'attente (allongée, assise si gêne respiratoire), ne pas percer les cloques, protéger par pansement, champ stérile ou film plastique non adhésif (drap stérile si très étendue), couverture isotherme.", "Simple : refroidir jusqu'à disparition de la douleur, ne jamais percer, protéger ; conseiller un médecin si vaccin antitétanique pas à jour, enfant ou nourrisson, signes d'infection.", "Électrique : ne jamais toucher avant suppression du risque électrique ; arroser les zones brûlées ; conduite à tenir de la brûlure grave.", "Chimique : se protéger ; rincer abondamment tout le corps, ôter les vêtements sous l'eau ; œil : rincer et retirer les lentilles pendant le rinçage ; ingestion : ne jamais faire vomir ni boire, garder l'emballage du produit ; inhalation : position assise si gêne respiratoire.", "Dans tous les cas : avis médical, surveiller circulation et respiration."], "points_cles": ["Jeunes enfants arrosés : surveiller le refroidissement excessif.", "Brûlure par inhalation : la gêne respiratoire peut apparaître à distance."], "fiches_rtn": ["07AC01", "07PR01"], "a_verifier": []}, {"id": "plaies", "titre": "Plaies", "theme": "Traumatismes", "niveau": "PSE 1", "mots_cles": ["plaie", "coupure", "écorchure", "corps étranger", "couteau", "plaie grave", "tétanos", "pansement", "dent", "injection sous pression"], "resume": "Lésion de la peau avec effraction. Risques : hémorragie, atteinte des organes, infection, tétanos ; risque de contamination du secouriste.", "signes": ["Simple : petite coupure superficielle ou éraflure qui saigne peu, hors orifice naturel et œil.", "Grave : hémorragie associée ; mécanisme pénétrant (objet tranchant ou perforant, morsure, projectile) ; cou, thorax, abdomen, œil, orifices naturels ; aspect déchiqueté ou écrasé ; plaies multiples. En cas de doute = grave.", "Plaie par injection de liquide sous pression : toujours grave, chirurgie urgente."], "methode": ["Grave : ne jamais retirer un corps étranger pénétrant.", "Position : thorax = assise, plaie à l'air libre ; abdomen = allongée jambes fléchies ; œil = allongée, yeux fermés, tête immobile ; autres = allongée.", "Protéger par pansement ou champ stérile humidifié, sauf plaie du thorax ; protéger du froid ; surveiller (aggravation brutale possible).", "Simple : lavage des mains, gants, nettoyer à l'eau courante ou en bouteille (savon si souillée), sécher autour, pansement ; consulter si vaccin pas à jour ou si la plaie devient chaude, rouge, gonflée, suintante, douloureuse dans les 24 h.", "Injection sous pression : noter le produit et la pression, avis médical.", "Dent tombée : faire mordre une compresse humide ; saisir la dent par la couronne, rincer 10 s maximum si souillée, film alimentaire ou lait de vache ou salive ; chirurgien-dentiste immédiatement."], "points_cles": ["Tétanos : consulter si non vacciné ou vaccin de plus de 10 ans (adulte) ou 5 ans (enfant)."], "fiches_rtn": ["07AC02", "07PR02", "07FT01"], "a_verifier": []}, {"id": "amputation", "titre": "Amputation ou arrachement", "theme": "Traumatismes", "niveau": "PSE 1", "mots_cles": ["amputation", "arrachement", "doigt coupé", "membre sectionné", "réimplantation", "conditionnement"], "resume": "Partie du corps entièrement séparée. Premier risque : hémorragie, parfois retardée de plusieurs minutes. La réimplantation dépend de la conservation au froid.", "methode": ["Arrêter l'hémorragie immédiatement ; conduite à tenir de la plaie grave.", "Pansement compressif sur le moignon même sans saignement.", "Partie amputée : récupérer vite ; envelopper dans un pansement stérile ou un tissu propre humidifié ; sac étanche ; ce sac dans un second sac avec glace ou eau glacée ; jamais de contact direct avec la glace, ne pas congeler.", "Transporter la partie avec la victime ; surveiller la circulation."], "points_cles": [], "fiches_rtn": ["07AC03", "07PR03", "07FT04"], "a_verifier": []}, {"id": "traumatisme-membres", "titre": "Traumatisme des membres", "theme": "Traumatismes", "niveau": "PSE 1", "mots_cles": ["fracture", "entorse", "luxation", "membre", "attelle", "immobilisation", "fracture ouverte", "déformation", "froid"], "resume": "Entorse, luxation ou fracture (simple ou compliquée). Complications : atteinte des vaisseaux ou des nerfs, fracture ouverte hémorragique ; fracture de cuisse ou fractures multiples = détresse circulatoire possible.", "signes": ["Craquement au moment du choc, douleur vive augmentée par le mouvement ou la palpation, impuissance du membre.", "Déformation, gonflement.", "Victime inconsciente : une réaction douloureuse à la palpation fait suspecter une fracture."], "methode": ["Ne pas mobiliser la partie atteinte, limiter les mouvements.", "Position d'attente : allongée (membre inférieur), assise (membre supérieur).", "Immobiliser avec l'attelle la plus adaptée.", "Froid si possible, sauf fracture ouverte.", "Fracture ouverte ou déformation : ne pas toucher l'os ou le corps étranger, pansement stérile sur la plaie avant d'immobiliser, immobiliser en respectant la déformation.", "Poursuivre le bilan, surveiller."], "points_cles": [], "fiches_rtn": ["07AC07", "07PR07", "07FT05", "07FT06", "07FT08", "07FT09"], "a_verifier": []}, {"id": "traumatisme-rachis", "titre": "Traumatisme du dos et du cou (rachis)", "theme": "Traumatismes", "niveau": "PSE 2", "mots_cles": ["rachis", "colonne vertébrale", "cervicales", "moelle épinière", "immobilisation", "collier cervical", "matelas immobilisateur", "MID", "plan dur", "maintien de tête", "brancard cuillère"], "resume": "Lésion de la colonne pouvant comprimer ou sectionner la moelle. Environ 15 % des traumatismes vertébraux ont une lésion médullaire.", "signes": ["(A) Réponses non fiables : détresse vitale, conscience altérée, alcool ou drogues, difficulté de communication, lésion douloureuse distrayante.", "(B) Rachis : douleur spontanée ou à la mobilisation, raideur de nuque, douleur à la palpation, déformation.", "(C) Moelle : perte de force ou de sensibilité des mains ou des pieds, fourmillements, décharges électriques, perte d'urines ou de selles, priapisme.", "(D) Haut risque : chute sur la tête > 1 m (plongeon), chute sur les pieds ou les fesses > 3 m, véhicule à grande vitesse ou habitacle déformé, absence de ceinture, tonneau, éjection, véhicule de loisir motorisé, deux-roues, piéton renversé, chute de cheval.", "(E) Antécédents à risque : fracture ou chirurgie du rachis, ostéoporose."], "methode": ["Traiter d'abord toute menace ou détresse vitale ; l'immobilisation ne passe jamais avant.", "Demander de ne pas bouger, stabiliser la tête à deux mains, retirer le casque.", "Immobilisation complète si : A, ou B, ou C, ou D associé à plus de 65 ans ou à E.", "Restriction cervicale : blocs de tête, MID, collier rigide. Le collier n'est plus systématique ; il sert si la stabilisation manuelle est difficile lors de l'extraction ou du relevage. Pas de collier si risque d'obstruction des voies aériennes ou déformation préexistante. Après pose : revérifier les voies aériennes ; le desserrer une fois dans le MID.", "Immobilisation corps entier : en priorité matelas immobilisateur à dépression (reste en place jusqu'à l'hôpital) ; plan dur seulement si pas de MID ou pas assez de secouristes.", "Relevage d'une victime au sol : brancard cuillère plutôt que plan dur ; sinon pont à plusieurs ; sinon collier + roulement sur plan dur.", "Plaie pénétrante isolée du thorax, du cou ou de la tête : ne pas perdre de temps à immobiliser, l'évacuation est prioritaire.", "Protéger, transmettre, surveiller après chaque mobilisation."], "points_cles": ["Victime agitée qui refuse : ne pas immobiliser de force, maintenir la tête dans l'axe, avis médical.", "Personne très âgée ou déformation (cyphose) : immobiliser dans la position de confort, au MID.", "Enfant : le laisser dans son siège auto si la coque est intacte ; MID plutôt que plan dur."], "fiches_rtn": ["07AC08", "07PR08", "07FT11", "07FT12", "07FT13", "07FT14", "07FT15"], "a_verifier": []}, {"id": "traumatisme-crane", "titre": "Traumatisme du crâne", "theme": "Traumatismes", "niveau": "PSE 2", "mots_cles": ["traumatisme crânien", "TC", "choc à la tête", "intervalle libre", "hématome en lunettes", "otorragie", "perte de connaissance", "casque"], "resume": "Tout choc sur le crâne, ou décélération brutale de la tête. Les lésions peuvent évoluer pendant des heures : surveiller la conscience.", "signes": ["Perte de connaissance persistante, troubles de la conscience, convulsions, pupilles asymétriques et fixes.", "Maux de tête, nausées, vomissements ; amnésie des faits (perte de connaissance passagère).", "Plaie du cuir chevelu, hématome, déformation, hématome en lunettes (base du crâne), sang par l'oreille ou le nez ; lésion cervicale associée possible.", "Intervalle libre : troubles de conscience apparaissant minutes ou heures après chez une victime d'abord normale.", "Enfant : perte de connaissance plus rare ; ne joue plus, prostré, pâle."], "methode": ["Tête en position neutre ; retirer le casque.", "Oxygène si nécessaire ; stabiliser ou restreindre le rachis cervical si besoin.", "Protéger, transmettre, surveiller (aggravation brutale).", "Si immobilisation du rachis nécessaire : relevage adapté, matériel le plus adapté."], "points_cles": ["Saignement de l'oreille : la compression est inutile ; vérifier avec une compresse qu'il vient de l'intérieur.", "Enfant tombé d'une hauteur supérieure à sa taille (table à langer, chaise haute) : avis médical immédiat."], "fiches_rtn": ["07AC09", "07PR09"], "a_verifier": []}, {"id": "traumatisme-thorax", "titre": "Traumatisme du thorax", "theme": "Traumatismes", "niveau": "PSE 2", "mots_cles": ["thorax", "côtes", "pneumothorax", "plaie thoracique", "plaie soufflante", "crachats de sang", "volet costal"], "resume": "Fractures de côtes ou du sternum avec ou sans atteinte des organes : détresse respiratoire (pneumothorax, hémothorax) ou circulatoire.", "signes": ["Douleur des côtes spontanée, à la respiration, à la toux, à la palpation.", "Plaie avec ou sans bulles sanglantes à l'expiration, contusion, soulèvement anormal, déformation.", "Toux incessante, crachats de sang rouge ; lésions associées."], "methode": ["Ne jamais retirer un corps étranger pénétrant, sauf s'il empêche la RCP.", "Conduite à tenir de la plaie grave ; assise ou demi-assise si gêne respiratoire.", "Dénuder le thorax, vérifier le dos (surtout pendant la mobilisation).", "Plaie : dispositif médical non occlusif spécifique si disponible, sinon laisser à l'air libre.", "Oxygène en inhalation si nécessaire ; avis médical, surveiller."], "points_cles": ["Toute plaie du thorax est grave, même sans détresse."], "fiches_rtn": ["07AC05", "07PR05"], "a_verifier": []}, {"id": "traumatisme-abdomen", "titre": "Traumatisme de l'abdomen", "theme": "Traumatismes", "niveau": "PSE 2", "mots_cles": ["abdomen", "ventre", "hémorragie interne", "éviscération", "rate", "foie", "femme enceinte", "jambes fléchies"], "resume": "Atteinte des organes pleins (foie, rate, reins), creux ou des gros vaisseaux : hémorragie interne parfois brutale ou retardée, infection.", "signes": ["Douleur spontanée ou à la palpation, ventre anormalement dur, ventre qui ne se soulève pas à l'inspiration.", "Contusion ou plaie (flancs, dos, bas du thorax), vomissement de sang rouge."], "methode": ["Conduite à tenir de la plaie grave ; allongée à plat dos, jambes fléchies.", "Rechercher des lésions dans le dos lors de la mobilisation.", "Éviscération : ne pas remettre en place, envelopper dans un champ stérile humidifié.", "Surveiller la circulation ; avis médical."], "points_cles": ["Toute plaie de l'abdomen est grave.", "Femme enceinte après traumatisme violent : traumatisée de l'abdomen, consultation aux urgences."], "fiches_rtn": ["07AC04", "07PR04"], "a_verifier": []}, {"id": "traumatisme-face-cou", "titre": "Traumatisme de la face et du cou", "theme": "Traumatismes", "niveau": "PSE 2", "mots_cles": ["face", "visage", "cou", "œil", "mâchoire", "mandibule", "nez cassé", "dent"], "resume": "Lésions de la face ou de l'avant du cou, risque d'obstruction des voies aériennes ou d'hémorragie ; souvent associées à un traumatisme crânien ou cervical.", "signes": ["Œdème, hématome en lunettes, plaies, déformation (nez, mâchoire), saignement nez ou bouche, atteinte de l'œil, dents cassées ou tombées."], "methode": ["Plaie de la face ou du cou = plaie grave (sauf éraflure) ; laisser les corps étrangers, même transfixiants, sauf s'ils obstruent les voies aériennes.", "Œil : à plat dos si possible, couvrir les deux yeux avec des compresses stériles.", "Fracture de la face : installer sur le côté ; détresse respiratoire si besoin.", "Dent : conduite à tenir du traumatisme dentaire (fiche Plaies).", "Avis médical."], "points_cles": [], "fiches_rtn": ["07AC06", "07PR06"], "a_verifier": []}, {"id": "traumatisme-bassin", "titre": "Traumatisme du bassin", "theme": "Traumatismes", "niveau": "PSE 2", "mots_cles": ["bassin", "pelvis", "contention pelvienne", "ceinture pelvienne", "hémorragie interne", "haute cinétique"], "resume": "Fractures du bassin avec hémorragie interne, mortalité de 8 à 15 %. Haute cinétique (accident, chute de hauteur) ou chute simple chez la personne âgée.", "signes": ["Douleur du bassin ou du bas-ventre, impossibilité de bouger les jambes.", "Sang dans les urines ou sur les sous-vêtements, hématome du pubis, lésion des organes génitaux."], "methode": ["Allongée strictement si possible ; dénuder en préservant l'intimité, vérifier le bas du dos et les fesses lors des mobilisations.", "Contention externe du bassin si traumatisme du bassin + détresse circulatoire : après avis médical, ou si l'avis est impossible à obtenir.", "Protéger du froid ; avis médical ; relever et immobiliser au matelas à dépression ; surveiller."], "points_cles": ["Traumatisé inconscient en détresse circulatoire = suspect de traumatisme du bassin."], "fiches_rtn": ["07AC10", "07PR10", "07FT16"], "a_verifier": []}, {"id": "accident-electrique", "titre": "Accident électrique (électrisation)", "theme": "Atteintes liées aux circonstances", "niveau": "PSE 2", "mots_cles": ["électrisation", "électrocution", "courant", "haute tension", "foudre", "brûlure électrique", "câble"], "resume": "Passage du courant dans l'organisme : arrêt cardiaque ou respiratoire, détresses, brûlures internes et externes, traumatismes par contraction ou projection. Manifestations secondaires possibles même sans signe.", "methode": ["Vérifier l'absence de contact direct ou indirect (eau) avec un conducteur ; sinon ne pas approcher ni toucher avant coupure certaine (haute tension : confirmation des autorités), écarter et interdire l'accès.", "Véhicule au contact d'une ligne : ne pas approcher, ordonner aux occupants de rester dedans.", "Couper le courant ou le faire couper (EDF, SNCF).", "Enlever vêtements en combustion et chaussures.", "Détresse vitale : conduite à tenir adaptée ; brûlures : conduite thermique et électrique en même temps.", "Rechercher les lésions dues à la contraction ou à la projection ; avis médical indispensable ; signaler une grossesse (risque pour le fœtus)."], "points_cles": ["Une victime foudroyée peut être touchée sans danger."], "fiches_rtn": ["08AC01", "08PR01"], "a_verifier": []}, {"id": "noyade", "titre": "Noyade", "theme": "Atteintes liées aux circonstances", "niveau": "PSE 1", "mots_cles": ["noyade", "eau", "sauvetage aquatique", "immersion", "piscine", "mer", "RCP noyé", "oxygène 15 l/min"], "resume": "Détresse respiratoire par immersion. Victime consciente fatiguée et froide, ou en détresse respiratoire (vomissements, frissons), ou inconsciente, ou en arrêt cardiaque. Gravité : durée d'immersion, âge, antécédents.", "methode": ["Sauvetage en sécurité : alerter les secours spécialisés ; éviter d'entrer dans l'eau ; sinon avec un moyen de flottaison, jamais seul, jamais tête la première ; tendre bouée, bâton, corde ; embarcation.", "Sortir rapidement la victime (lésion du rachis très peu probable) ; en arrêt cardiaque, sortie aussi rapide que possible en limitant flexion et extension du cou.", "Consciente : position où elle se sent le mieux, à l'abri du vent.", "Déshabiller sans mobilisation brutale, sécher sans frotter, couvertures, abri du vent ; surveiller.", "Arrêt cardiaque : compressions seulement hors de l'eau (sur terre ou en embarcation) ; oxygène systématique à 15 l/min ; sécher le thorax avant les électrodes.", "Secouriste isolé : 5 cycles de RCP avant de quitter la victime pour alerter."], "points_cles": ["Pas de claques dans le dos ni de compressions abdominales : dangereuses, retardent la RCP.", "La mousse aux lèvres ne gêne pas la ventilation, ne pas insister pour l'enlever.", "Régurgitation : tourner sur le côté (d'un bloc si lésion cervicale suspectée), vider la bouche, aspirer.", "Immobilisation du rachis avant sortie de l'eau : seulement plongeon en eau profonde ou accident de sport nautique avec signes de rachis ou examen impossible."], "fiches_rtn": ["08AC02", "08PR02"], "a_verifier": []}, {"id": "chaleur", "titre": "Affections liées à la chaleur (crampes, insolation, coup de chaleur)", "theme": "Atteintes liées aux circonstances", "niveau": "PSE 2", "mots_cles": ["coup de chaleur", "insolation", "hyperthermie", "crampes", "canicule", "refroidissement", "effort", "température"], "resume": "Exposition à la chaleur, au soleil ou effort intense. Détresses possibles (respiratoire, circulatoire, neurologique), peau chaude et rouge, température > 37,5 °C.", "signes": ["Crampes de chaleur : crampes seules.", "Insolation : sensation de chaleur, maux de tête, vertiges, peau rouge, température ≤ 40 °C.", "Coup de chaleur : troubles neurologiques (confusion, délire, agressivité, convulsions, perte de connaissance) après effort prolongé, ou exposition prolongée chez l'enfant ou la personne âgée ; température > 40 °C (les troubles neurologiques peuvent précéder la fièvre)."], "methode": ["Toujours : refroidissement passif.", "Détresse vitale : conduite à tenir adaptée.", "Sans détresse : position d'attente, réhydrater (eau ou mieux jus de fruits), sauf vomissements.", "Crampe : glace éventuellement, étirements doux, massages ; pas de reprise avant disparition des signes.", "Insolation : refroidissement actif simple.", "Coup de chaleur : refroidissement actif avancé, avis sans délai, surveiller la température ; poursuivre jusqu'à disparition des signes neurologiques et température < 39 °C, ou 15 minutes si non mesurable."], "points_cles": ["Après immersion pour refroidir : bilan complet avant toute verticalisation (risque de désamorçage cardiaque)."], "fiches_rtn": ["08AC05", "08PR06", "08FT03"], "a_verifier": []}, {"id": "hypothermie", "titre": "Hypothermie", "theme": "Atteintes liées aux circonstances", "niveau": "PSE 2", "mots_cles": ["hypothermie", "froid", "frissons", "réchauffement", "température basse", "exposition au froid", "immersion"], "resume": "Température < 35 °C après exposition au froid ou immersion. Les frissons disparaissent quand l'organisme s'épuise : victime très instable, risque d'arrêt cardiaque à la mobilisation.", "signes": ["Peau pâle, froide, sèche ; frissons (légère) puis absence de frissons (modérée, sévère).", "Désorientation, confusion, respiration et pouls ralentis, perte de connaissance, arrêt cardiaque."], "methode": ["Soustraire au froid : abri du vent, endroit chaud ; ôter les vêtements mouillés délicatement (les couper si besoin).", "Arrêt cardiaque : rechercher les signes de vie pendant au moins 1 minute ; en cas de doute, RCP ; thorax rigide ; confirmer avec un thermomètre hypotherme ; sous 30 °C, 3 chocs maximum tant qu'elle n'est pas réchauffée ; RCP seulement si l'équipe est en sécurité.", "Perte de connaissance : conduite à tenir adaptée, même si elle respire lentement ; réchauffer.", "Modérée ou sévère : allonger, mobiliser sans à-coups, oxygène, avis, évacuation rapide, réchauffement actif.", "Légère (frissons intenses) : transmettre, réchauffement passif."], "points_cles": [], "fiches_rtn": ["08AC06", "08PR07", "05FT06"], "a_verifier": []}, {"id": "intoxications", "titre": "Intoxications", "theme": "Atteintes liées aux circonstances", "niveau": "PSE 2", "mots_cles": ["intoxication", "toxique", "médicaments", "overdose", "opioïdes", "naloxone", "monoxyde de carbone", "CO", "fumées", "ingestion", "environnement toxique"], "resume": "Ingestion ou injection (médicaments, alcool, drogues, plantes, aliments) ou environnement toxique (nuage, odeur, plusieurs victimes avec les mêmes signes, animaux morts).", "signes": ["1er regard : boîtes de médicaments vides, flacons suspects, alcool, lettre d'adieu, plantes.", "Opioïdes : dépression respiratoire, troubles de la conscience, pupilles en myosis ; patchs sur la peau, traces de piqûres."], "methode": ["Ingestion ou injection : 2e et 3e regard et gestes adaptés ; 4e regard : circonstances, produit, dose, heure ; garder les emballages ; ne pas faire vomir ni boire ; transmettre, surveiller.", "Opioïdes avec FR < 12 ou perte de connaissance : oxygène, retirer les patchs, avis médical, naloxone intranasale dans une narine dès 14 ans si disponible (à renouveler à 2 à 3 minutes) ; FR < 6 : ventilation artificielle ; arrêt cardiaque : naloxone après avoir débuté la RCP.", "Projection cutanée : brûlure chimique ; sinon procédure de l'entreprise ou des secours.", "Environnement toxique : se protéger (distance, aérer), soustraire la victime au plus vite ; tous les gestes à distance de l'atmosphère toxique ; moyens spécialisés ; nombreuses victimes : conduite spécifique."], "points_cles": ["Fumées et CO faussent la SpO2 (valeurs faussement rassurantes)."], "fiches_rtn": ["08AC08", "08PR09", "08PR10"], "a_verifier": []}, {"id": "piqures-morsures", "titre": "Piqûres et morsures", "theme": "Atteintes liées aux circonstances", "niveau": "PSE 2", "mots_cles": ["piqûre", "abeille", "guêpe", "dard", "méduse", "vive", "serpent", "vipère", "morsure de chien", "tique"], "resume": "Risques : hémorragie, obstruction (piqûre dans la bouche ou la gorge), détresse circulatoire (venin, allergie), détresse neurologique (certains venins).", "methode": ["Soustraire au danger ; détresse vitale : conduite à tenir adaptée ; bilan en urgence si détresse ou antécédent de réaction allergique grave.", "Insecte : retirer le dard à la pince sans écraser la poche à venin ; retirer bagues et bracelets ; froid ; bouche ou gorge : sucer de la glace, bilan en urgence ; aider à l'auto-injection si allergique.", "Méduse : rincer à l'eau de mer, retirer les filaments avec un gant, si douleur sable puis racler avec une carte, puis chaud.", "Vive, rascasse : zone dans l'eau chaude au moins 30 minutes.", "Serpent : jamais d'aspiration, pas de sérum ; allonger, calmer, ne pas bouger le membre, retirer bagues, laver sans frotter, pansement, surveiller.", "Morsure animale ou humaine : laver, conduite de la plaie grave. Salive d'animal errant : avis médical.", "Tique : retirer au tire-tique ou à la pince, chercher d'autres tiques, consulter si rougeur ou éruption."], "points_cles": [], "fiches_rtn": ["08AC09", "08PR11"], "a_verifier": []}, {"id": "pendaison", "titre": "Pendaison, strangulation", "theme": "Atteintes liées aux circonstances", "niveau": "PSE 2", "mots_cles": ["pendaison", "strangulation", "lien", "cou", "suicide", "forces de l'ordre"], "resume": "Constriction du cou : perte de connaissance, arrêt cardiaque, détresse respiratoire ; voix rauque, traces au cou.", "methode": ["Ne pas détruire ni déplacer les objets plus que nécessaire.", "Soutenir la victime à plusieurs, retirer vite le lien, allonger en limitant les mouvements du rachis cervical, stabiliser la tête.", "Arrêt cardiaque, perte de connaissance ou détresse : conduite à tenir adaptée.", "Sans détresse : compléter le bilan en maintenant la tête, avis médical, immobilisation du rachis si nécessaire, surveiller, forces de l'ordre si nécessaire."], "points_cles": [], "fiches_rtn": ["08AC11", "08PR13"], "a_verifier": []}, {"id": "accouchement", "titre": "Accouchement inopiné", "theme": "Atteintes liées aux circonstances", "niveau": "PSE 2", "mots_cles": ["accouchement", "femme enceinte", "parturiente", "contractions", "perte des eaux", "nouveau-né", "cordon", "délivrance", "placenta"], "resume": "Accouchement hors maternité. Le transport est la règle ; l'accouchement sur place se fait après avis médical.", "methode": ["Avant : installer sur le côté ; 4e regard : terme et maternité prévus, contractions (début, durée, intervalle), perte des eaux (heure, couleur), saignement, mouvements du bébé, suivi et problèmes de grossesse, grossesse multiple, présentation, nombre d'accouchements ; avis médical.", "Transport possible : brancard, sur le côté, ceinturée, surveillance.", "Sur place après avis : se protéger (gants, masque, lunettes), serviettes, récipient, matériel de réanimation néonatale (O2, insufflateur pédiatrique, aspiration, oxymètre).", "Faire pousser quand le haut du crâne apparaît ou besoin irrépressible ; poussée bloquée pendant la contraction ; arrêter de faire pousser à mi-tête, freiner la sortie de la tête d'une main.", "Ne pas s'opposer à la rotation ; vérifier un circulaire du cordon et le dégager ; épaule antérieure puis postérieure ; tenir fermement, ne jamais tirer.", "Noter l'heure de naissance, prendre en charge le nouveau-né, surveiller la mère.", "Délivrance : laisser sortir le placenta sans tirer, le garder pour l'hôpital, massage utérin, pansement absorbant, surveiller l'hémorragie ; placenta non sorti à 30 minutes : massage utérin."], "points_cles": ["Accouchement déjà fait : bilans simultanés mère et nouveau-né, heure de naissance, avis médical."], "fiches_rtn": ["08AC04", "08PR04", "08PR05", "08FT01", "08FT02"], "a_verifier": []}, {"id": "nombreuses-victimes", "titre": "Nombreuses victimes et repérage (code couleur)", "theme": "Organisation", "niveau": "PSE 1", "mots_cles": ["nombreuses victimes", "NOVI", "tri", "triage", "repérage", "noir", "rouge", "jaune", "vert", "catastrophe", "ORSEC", "PRV"], "resume": "Afflux de victimes dépassant les moyens disponibles. Le repérage se fait dès que les victimes apparemment graves sont plus nombreuses que les secouristes.", "methode": ["Reconnaissance rapide, sécurité, transmission sans délai et demande de renforts.", "Aborder les victimes une par une, en commençant par la plus proche ; gestes immédiats seulement (garrot, LVA, PLS, position d'attente) ; marquer ; passer à la suivante.", "NOIR : décès sans aucun doute, ou perte de connaissance sans respiration après LVA. Ne pas déplacer.", "ROUGE : perte de connaissance qui respire après LVA (PLS), ou hémorragie, ou consciente avec détresse vitale (FR > 30 ou FC > 120). Laisser sur place.", "JAUNE : consciente sans détresse, ne peut pas se déplacer seule. Laisser dans sa position.", "VERT : impliqué sans détresse, se déplace seul ou aidé. Envoyer au point de regroupement (PRV).", "À la fin, prendre les consignes auprès du commandement."], "points_cles": ["Les impliqués non blessés sont aussi des victimes (choc psychique) : les regrouper, écoute, CUMP."], "fiches_rtn": ["11AC01", "11FT01"], "a_verifier": []}, {"id": "relevage-brancardage", "titre": "Relevage et brancardage", "theme": "Organisation", "niveau": "PSE 2", "mots_cles": ["relevage", "brancardage", "brancard", "manutention", "pont", "cuillère", "chaise de transport", "chef d'équipe"], "resume": "Placer la victime sur un brancard puis la déplacer, après l'avoir installée dans la position que nécessite son état.", "methode": ["Postures : debout pieds écartés et décalés ; à genoux en trépied ; dos plat, travailler avec les jambes, s'accroupir plutôt que se pencher.", "Prises fermes à pleines mains, charge sur les avant-bras, rapprochée des porteurs ; 3 à 6 secouristes.", "Mouvements doux et synchronisés aux ordres du chef, en deux temps (« Attention pour lever… Levez »).", "Avant de partir : arrimer la victime, placer les porteurs selon taille et force.", "Pendant : brancard horizontal, marcher sans secousse, tête de la victime vers l'avant en règle générale ; chef à l'arrière pour voir l'équipe et surveiller la victime.", "Chaise de transport : victime sans détresse qui tient assise (escaliers, ascenseurs étroits)."], "points_cles": ["Respecter la charge maximale du brancard ; au-delà, dispositif bariatrique."], "fiches_rtn": ["10AC01", "10FT01-10FT13"], "a_verifier": []}];
+const PWA = true;
+
+/* ================= Icônes ================= */
+const P={
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ clip:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM9 11h6M9 15h4"/>',
+ heart:'<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11 8.8 11s8.8-5.6 8.8-11z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/>',
+ pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',bone:'<path d="M7 17 17 7"/><path d="M6.5 20.5a2.5 2.5 0 0 1-3-3 2.5 2.5 0 1 1 3.5-3.5L14 7a2.5 2.5 0 1 1 3.5-3.5 2.5 2.5 0 0 1 3 3 2.5 2.5 0 1 1-3.5 3.5L10 17a2.5 2.5 0 1 1-3.5 3.5z"/>',
+ flame:'<path d="M12 21c-4 0-7-2.8-7-6.6 0-3.7 3-6 4-9.4 2 1.7 2.5 3.6 2.5 5 .9-.8 1.6-2 1.8-3.3C16.5 9 19 11.7 19 14.4 19 18.2 16 21 12 21z"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/>',
+ book:'<path d="M4 4.5h6a3 3 0 0 1 3 3V20a2 2 0 0 0-2-2H4z"/><path d="M20 4.5h-6a3 3 0 0 0-3 3V20a2 2 0 0 1 2-2h7z"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+ key:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',
+ redo:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ radio:'<path d="M4 10h16v10H4z"/><path d="M8 10 18 4M8 15h.01M12 15h4"/>',check:'<path d="m5 12 5 5 9-10"/>',
+ cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',download:'<path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v4h16v-4"/>'
+};
+const I=(n,cls="icon")=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.book}</svg>`;
+const THEME_ICON={"Bilans":"clip","Urgences vitales":"heart","Détresses et malaises":"pulse","Traumatismes":"bone","Atteintes liées aux circonstances":"flame","Organisation":"users"};
+
+/* ================= Utilitaires ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2000)}
+const hhmm=(d=new Date())=>new Date(d).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+const fmtDate=iso=>new Date(iso).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const dur=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,"0");return h?`${h}:${p(m)}:${p(x)}`:`${p(m)}:${p(x)}`};
+function copyText(txt,node){const sel=()=>{const r=document.createRange();r.selectNodeContents(node);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Texte sélectionné : copiez-le")};try{navigator.clipboard.writeText(txt).then(()=>toast("Transmission copiée"),sel)}catch(e){sel()}}
+function lvlTag(n){if(n==="PSE 1")return `<span class="tag p1">PSE 1</span>`;if(n==="PSE 2")return `<span class="tag p2">PSE 2</span>`;return `<span class="tag hors" title="${esc(n)}">Hors tronc commun</span>`}
+function hl(text,terms){const raw=String(text??"");if(!terms.length)return esc(raw);
+  const n=norm(raw);let marks=[];terms.forEach(t=>{let i=0;while((i=n.indexOf(t,i))!==-1){marks.push([i,i+t.length]);i+=t.length}});
+  if(!marks.length)return esc(raw);marks.sort((a,b)=>a[0]-b[0]);let res="",pos=0;
+  marks.forEach(([a,b])=>{if(a<pos)return;res+=esc(raw.slice(pos,a))+"<mark>"+esc(raw.slice(a,b))+"</mark>";pos=b});return res+esc(raw.slice(pos))}
+
+/* ================= État & navigation ================= */
+let S=Object.assign({tab:"cours",q:"",theme:"",fiche:null,histId:null,hq:""},store.get("pse-ui",{}));
+let FAV=store.get("pse-fav",[]), RECENT=store.get("pse-recent",[]);
+const app=$("#app");
+function persist(){store.set("pse-ui",S)}
+function go(patch,top=true){Object.assign(S,patch);persist();render();if(top)window.scrollTo({top:0,behavior:"instant"})}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go({tab:b.dataset.tab,fiche:null,histId:null,tool:null,edit:null}));
+/* Apparence */
+let THEME=store.get("pse-theme","auto");
+function applyTheme(){const r=document.documentElement;if(THEME==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",THEME)}
+applyTheme();
+function render(){
+  document.querySelectorAll(".tab").forEach(b=>b.dataset.tab===S.tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  const c=H.length;const hc=$("#hcnt");hc.hidden=!c;hc.textContent=c;
+  if(S.tab==="cours") S.edit?viewEdit():S.fiche?viewFiche():viewCours();
+  else if(S.tab==="bilan") viewBilan();
+  else if(S.tab==="outils") viewOutils();
+  else if(S.tab==="docs") viewDocs();
+  else S.histId?viewHistItem():viewHist();
+  drawRcpBar();
+}
+
+/* ================= COURS ================= */
+const textOf=f=>[f.titre,f.theme,f.niveau,(f.mots_cles||[]).join(" "),f.resume,(f.signes||[]).join(" "),(f.methode||[]).join(" "),(f.points_cles||[]).join(" "),f.tableau?f.tableau.lignes.flat().join(" "):""].join(" ");
+/* Modifications locales : {edited:{id:fiche}, added:[fiche], deleted:[id]} */
+let CUSTOM=Object.assign({edited:{},added:[],deleted:[]},store.get("pse-custom",{}));
+let FICHES=[],INDEX=[],THEMES=[];
+function rebuild(){
+  FICHES=FICHES_BASE.filter(f=>!CUSTOM.deleted.includes(f.id)).map(f=>CUSTOM.edited[f.id]?{...CUSTOM.edited[f.id],_edited:true}:f).concat(CUSTOM.added.map(f=>({...f,_mine:true})));
+  INDEX=FICHES.map(f=>({f,title:norm(f.titre),keys:norm((f.mots_cles||[]).join(" | ")),all:norm(textOf(f))}));
+  THEMES=[...new Set(FICHES.map(f=>f.theme))];
+}
+function saveCustom(){store.set("pse-custom",CUSTOM);rebuild()}
+rebuild();
+const terms=q=>norm(q).split(/\s+/).filter(t=>t.length>1);
+function search(q,theme){
+  const T=terms(q);let res=INDEX.filter(x=>!theme||x.f.theme===theme);
+  if(!T.length)return res.map(x=>x.f);
+  return res.map(x=>{let s=0;for(const t of T){if(!x.all.includes(t))return null;if(x.title.includes(t))s+=6;if(x.keys.includes(t))s+=3;s+=1}return{x,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).map(r=>r.x.f);
+}
+const byId=id=>FICHES.find(f=>f.id===id);
+function related(f){const k=new Set((f.mots_cles||[]).map(norm));
+  return FICHES.filter(g=>g.id!==f.id).map(g=>({g,s:(g.mots_cles||[]).filter(m=>k.has(norm(m))).length*2+(g.theme===f.theme?1:0)})).filter(x=>x.s>1).sort((a,b)=>b.s-a.s).slice(0,4).map(x=>x.g)}
+function itemHTML(f,T=[]){return `<button class="item" data-id="${esc(f.id)}"><span class="grow"><span class="row" style="gap:6px">${lvlTag(f.niveau)}<span class="eyebrow">${esc(f.theme)}</span></span><h3>${hl(f.titre,T)}</h3><span class="sum">${hl(f.resume,T)}</span></span>${I("chev","icon chev")}</button>`}
+function bindItems(root=app){root.querySelectorAll(".item[data-id]").forEach(b=>b.onclick=()=>openFiche(b.dataset.id))}
+function openFiche(id){RECENT=[id,...RECENT.filter(x=>x!==id)].slice(0,6);store.set("pse-recent",RECENT);go({tab:"cours",fiche:id})}
+
+function viewCours(){
+  app.innerHTML=`<header class="topbar"><div class="wrap">
+     <div class="brandrow"><span class="logo">${I("cross")}</span><div class="grow"><div class="eyebrow">Premiers secours en équipe</div><h1>Aide-mémoire PSE</h1></div></div>
+     <div class="search">${I("search")}<input id="q" type="search" enterkeyhint="search" placeholder="Garrot, PQRST, nourrisson, SpO2…" value="${esc(S.q)}" autocomplete="off" aria-label="Rechercher dans les fiches"><button class="clear" id="clr" aria-label="Effacer la recherche" ${S.q?"":"hidden"}>${I("x")}</button></div>
+     <div class="hscroll" role="group" aria-label="Filtrer par thème"><button class="pill" data-th="" aria-pressed="${!S.theme}">Tous</button>${THEMES.map(t=>`<button class="pill" data-th="${esc(t)}" aria-pressed="${S.theme===t}">${esc(t)}</button>`).join("")}</div>
+   </div></header>
+   <main class="wrap stack" id="cmain"></main>`;
+  const q=$("#q");
+  q.oninput=()=>{S.q=q.value;persist();$("#clr").hidden=!S.q;drawCours()};
+  $("#clr").onclick=()=>{S.q="";persist();q.value="";$("#clr").hidden=true;drawCours();q.focus()};
+  app.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=S.theme===b.dataset.th?"":b.dataset.th;persist();app.querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.th===S.theme));drawCours()});
+  drawCours();
+}
+function drawCours(){
+  const m=$("#cmain"),T=terms(S.q);
+  if(T.length||S.theme){
+    const list=search(S.q,S.theme);
+    m.innerHTML=`<div class="section-title"><span class="eyebrow">${list.length} fiche${list.length>1?"s":""}${S.theme?" · "+esc(S.theme):""}</span>${S.theme?`<button class="linkbtn" id="allth">Tous les thèmes</button>`:""}</div>
+      ${list.length?`<div class="list">${list.map(f=>itemHTML(f,T)).join("")}</div>`:`<div class="card empty"><h2>Aucun résultat</h2><p>Aucune fiche ne contient « ${esc(S.q)} »${S.theme?" dans ce thème":""}. Essayez un mot plus court ou un synonyme.</p></div>`}`;
+    const a=$("#allth");if(a)a.onclick=()=>{S.theme="";persist();viewCours()};
+    bindItems(m);return;
+  }
+  const favs=FAV.map(byId).filter(Boolean),rec=RECENT.map(byId).filter(Boolean).filter(f=>!FAV.includes(f.id)).slice(0,3);
+  m.innerHTML=`
+   ${favs.length?`<div class="section-title"><span class="eyebrow">Favoris</span></div><div class="list">${favs.map(f=>itemHTML(f)).join("")}</div>`:""}
+   ${rec.length?`<div class="section-title"><span class="eyebrow">Consultées récemment</span></div><div class="list">${rec.map(f=>itemHTML(f)).join("")}</div>`:""}
+   <div class="section-title"><span class="eyebrow">Thèmes</span><span class="small muted mono">${FICHES.length} fiches</span></div>
+   <div class="themes">${THEMES.map(t=>{const fs=FICHES.filter(f=>f.theme===t);const lv=[...new Set(fs.map(f=>f.niveau).filter(n=>n.startsWith("PSE")))];return `<button class="theme" data-theme="${esc(t)}"><span class="ti">${I(THEME_ICON[t]||"book")}</span><h3>${esc(t)}</h3><span class="row" style="gap:6px"><span class="small muted mono">${fs.length} fiches</span>${lv.map(lvlTag).join("")}</span></button>`}).join("")}</div>
+   <button class="btn secondary block" id="newF">${I("plus")}Créer une fiche</button>
+   ${!favs.length?`<p class="small muted" style="display:flex;gap:6px;align-items:center">${I("star")} Ajoutez vos fiches clés en favori pour les retrouver ici.</p>`:""}
+   <p class="foot">Contenu tiré des Références techniques nationales (DGSCGC, version 07-2026). Il ne remplace ni le référentiel ni la formation continue.</p>`;
+  m.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.theme;persist();viewCours()});
+  $("#newF").onclick=()=>go({edit:"new"});
+  bindItems(m);
+}
+function viewFiche(){
+  const f=byId(S.fiche);if(!f){go({fiche:null});return}
+  const T=terms(S.q),fav=FAV.includes(f.id),rel=related(f);
+  const secs=[f.signes&&f.signes.length&&["signes","Signes"],f.tableau&&["reperes","Repères"],f.methode&&f.methode.length&&["methode","Conduite à tenir"],f.points_cles&&f.points_cles.length&&["points","Points clés"]].filter(Boolean);
+  app.innerHTML=`<header class="topbar fhead"><div class="wrap">
+     <div class="row between"><button class="back" id="back">${I("back")} Fiches</button><span class="row"><button class="iconbtn" id="edit" aria-label="Modifier la fiche">${I("pen")}Modifier</button><button class="iconbtn star" id="fav" aria-pressed="${fav}" aria-label="${fav?"Retirer des favoris":"Ajouter aux favoris"}">${I("star")}</button></span></div>
+     <div class="row" style="gap:6px">${lvlTag(f.niveau)}<span class="eyebrow">${esc(f.theme)}</span>${f._mine?`<span class="tag mine">Ma fiche</span>`:f._edited?`<span class="tag mine">Modifiée</span>`:""}</div>
+     <h1>${esc(f.titre)}</h1>
+     <p class="resume">${hl(f.resume,T)}</p>
+     ${secs.length>1?`<nav class="toc" aria-label="Sommaire">${secs.map(([id,l])=>`<a href="#${id}" data-jump="${id}">${l}</a>`).join("")}</nav>`:""}
+   </div></header>
+   <main class="wrap stack">
+    ${f.signes&&f.signes.length?`<section class="card blk" id="signes"><div class="blk-h">${I("eye")}<h2>Signes</h2></div><ul class="bul">${f.signes.map(x=>`<li>${hl(x,T)}</li>`).join("")}</ul></section>`:""}
+    ${f.tableau?`<section class="card blk" id="reperes"><div class="blk-h">${I("table")}<h2>Repères</h2></div><div class="tablewrap"><table><thead><tr>${f.tableau.colonnes.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${f.tableau.lignes.map(r=>`<tr>${r.map(c=>`<td>${hl(c,T)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`:""}
+    ${f.methode&&f.methode.length?`<section class="card blk" id="methode"><div class="blk-h">${I("list")}<h2>Conduite à tenir</h2></div><ol class="steps">${f.methode.map(x=>`<li>${hl(x,T)}</li>`).join("")}</ol></section>`:""}
+    ${f.points_cles&&f.points_cles.length?`<section class="keybox blk" id="points"><div class="blk-h">${I("key")}<h2>Points clés</h2></div><ul class="bul">${f.points_cles.map(x=>`<li>${hl(x,T)}</li>`).join("")}</ul></section>`:""}
+    ${f.a_verifier&&f.a_verifier.length?`<div class="verify">${I("info")}<div><b>Point à vérifier dans le référentiel.</b> ${f.a_verifier.map(esc).join(" ")}</div></div>`:""}
+    ${f.fiches_rtn&&f.fiches_rtn.length?`<div class="stack" style="gap:6px"><span class="eyebrow">Fiches du référentiel</span><div class="refs">${f.fiches_rtn.map(r=>rtnPage(r)&&RTN_PDF?`<button class="rtnref" data-rtn="${rtnPage(r)}">${esc(r)} · p.${rtnPage(r)}</button>`:`<span>${esc(r)}</span>`).join("")}</div></div>`:""}
+    ${rel.length?`<div class="section-title"><span class="eyebrow">Fiches liées</span></div><div class="list">${rel.map(g=>itemHTML(g)).join("")}</div>`:""}
+   </main>`;
+  $("#back").onclick=()=>go({fiche:null});
+  $("#edit").onclick=()=>go({edit:f.id});
+  app.querySelectorAll("[data-rtn]").forEach(b=>b.onclick=()=>openRtn(+b.dataset.rtn));
+  $("#fav").onclick=()=>{FAV=fav?FAV.filter(x=>x!==f.id):[f.id,...FAV];store.set("pse-fav",FAV);toast(fav?"Retirée des favoris":"Ajoutée aux favoris");render()};
+  app.querySelectorAll("[data-jump]").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({block:"start"})});
+  bindItems();
+}
+
+/* ================= BILAN ================= */
+const NORMS={adulte:{fr:[12,20],fc:[60,100]},enfant:{fr:[20,30],fc:[70,140]},nourrisson:{fr:[30,40],fc:[100,160]}};
+function ageCat(r2){const a=parseFloat(String(r2.age).replace(",","."));if(isNaN(a))return "adulte";if(r2.ageUnit==="mois"||a<1)return "nourrisson";return a<15?"enfant":"adulte"}
+function check(r2,key,val){
+  if(val===""||val==null)return null;const v=parseFloat(String(val).replace(",","."));if(isNaN(v))return null;
+  if(key==="spo2")return v<94?"inférieure à 94 %":null;
+  if(key==="trc")return v>=2?"2 s ou plus":null;
+  if(key==="gly")return v<0.6?"sucre si conscient":null;
+  if(key==="glasgow")return v<=12?"12 ou moins":null;
+  const n=NORMS[ageCat(r2)][key];if(!n)return null;
+  if(v<n[0])return "trop basse";if(v>n[1])return "trop élevée";return null;
+}
+const EMPTY=()=>({id:"b"+Date.now(),start:new Date().toISOString(),lieu:"",motif:"",
+  r1:{nature:"",infos:"",danger:"",victimes:"1",renforts:[],moyens:""},
+  r2:{sexe:"",age:"",ageUnit:"ans",position:"",menaces:[],plainte:"",rachis:""},
+  r3:{fr:"",respi:[],spo2:"",fc:"",pouls:"",trc:"",pa:"",circu:[],evda:"",glasgow:"",neuro:[]},
+  r4:{mecanisme:"",P:"",Q:"",R:"",S:"",T:"",M:"",H:"",Tt:"",A:"",examen:"",gly:"",temp:"",douleur:"",scores:""},
+  gestes:[],surv:[],lesions:[],rcp:null,notes:"",tx:{motif:"",consignes:"",dest:""}});
+function hydrate(b){const e=EMPTY();const o=Object.assign(e,b||{});["r1","r2","r3","r4","tx"].forEach(k=>o[k]=Object.assign(EMPTY()[k],(b||{})[k]));return o}
+let B=hydrate(store.get("pse-bilan",null));
+let H=store.get("pse-historique",[]);
+const saveB=()=>store.set("pse-bilan",B), saveH=()=>store.set("pse-historique",H);
+function isEmpty(b){const e=EMPTY();const k=x=>JSON.stringify({...x,id:0,start:0});return k(hydrate(b))===k(e)}
+function archive(b){if(isEmpty(b))return false;b.end=b.end||new Date().toISOString();H=H.filter(x=>x.id!==b.id);H.unshift(JSON.parse(JSON.stringify(b)));saveH();return true}
+let openSecs=store.get("pse-open",["r1","r2","gs"]);
+
+function detresses(b=B){
+  const d=[],r2=b.r2,r3=b.r3;
+  r2.menaces.forEach(m=>d.push(m));
+  if(check(r2,"fr",r3.fr)||r3.respi.length||check(r2,"spo2",r3.spo2))d.push("Détresse respiratoire");
+  if(check(r2,"fc",r3.fc)||check(r2,"trc",r3.trc)||r3.circu.length)d.push("Détresse circulatoire");
+  if(check(r2,"glasgow",r3.glasgow)||["Voix","Douleur","Aréactif"].includes(r3.evda)||r3.neuro.length)d.push("Détresse neurologique");
+  return [...new Set(d)];
+}
+function label(b){const v=[b.r2.sexe,b.r2.age?`${b.r2.age} ${b.r2.ageUnit}`:""].filter(Boolean).join(", ");return {t:(b.tx&&b.tx.motif)||b.motif||b.r2.plainte||"Bilan sans motif",v}}
+
+function transmission(b=B){
+  const r1=b.r1,r2=b.r2,r3=b.r3,r4=b.r4,L=[],t0=new Date(b.start);
+  L.push(`BILAN du ${t0.toLocaleDateString("fr-FR")} à ${hhmm(t0)}${b.lieu?" · "+b.lieu:""}`);
+  if(b.tx.motif||b.motif)L.push(`Motif : ${b.tx.motif||b.motif}${b.tx.motif&&b.motif&&b.tx.motif!==b.motif?` (départ : ${b.motif})`:""}`);
+  if(r1.nature)L.push(`Nature : ${r1.nature}`);
+  const v=[r2.sexe,r2.age?`${r2.age} ${r2.ageUnit}`:""].filter(Boolean).join(", ");
+  L.push(`Victime : ${v||"sexe et âge à préciser"}${r1.victimes&&r1.victimes!=="1"?` · ${r1.victimes} victimes`:""}`);
+  if(r2.plainte)L.push(`Plainte : ${r2.plainte}`);
+  const d=detresses(b);L.push(d.length?`DÉTRESSE : ${d.join(" ; ")}`:"Pas de détresse vitale constatée");
+  if(r2.rachis==="Oui")L.push("Traumatisme du rachis suspecté, tête stabilisée");
+  const p=[r3.fr&&`FR ${r3.fr}`,r3.spo2&&`SpO2 ${r3.spo2} %`,r3.fc&&`FC ${r3.fc}`,r3.pa&&`PA ${r3.pa}`,r3.trc&&`TRC ${r3.trc} s`,r3.pouls&&`pouls ${r3.pouls.toLowerCase()}`,r3.evda&&`EVDA ${r3.evda}`,r3.glasgow&&`Glasgow ${r3.glasgow}`,r4.gly&&`glycémie ${r4.gly} g/l`,r4.temp&&`T° ${r4.temp} °C`,r4.douleur&&`douleur ${r4.douleur}/10`].filter(Boolean);
+  if(p.length)L.push(`Paramètres : ${p.join(", ")}`);
+  const sg=[...r3.respi,...r3.circu,...r3.neuro];if(sg.length)L.push(`Signes : ${sg.join(", ").toLowerCase()}`);
+  if(r4.mecanisme)L.push(`Mécanisme / histoire : ${r4.mecanisme}`);
+  const pq=["P","Q","R","S","T"].filter(k=>r4[k]).map(k=>`${k} ${r4[k]}`);if(pq.length)L.push(`PQRST : ${pq.join(" ; ")}`);
+  const mh=[["M",r4.M],["H",r4.H],["T",r4.Tt],["A",r4.A]].filter(x=>x[1]).map(x=>`${x[0]} ${x[1]}`);if(mh.length)L.push(`MHTA : ${mh.join(" ; ")}`);
+  if(r4.examen)L.push(`Examen : ${r4.examen}`);
+  if(r4.scores)L.push(`Scores : ${r4.scores}`);
+  if(b.lesions&&b.lesions.length)L.push(`Lésions : ${lesionSummary(b)}`);
+  if(b.gestes.length)L.push(`Gestes : ${b.gestes.map(g=>`${g.g} ${g.h}`).join(", ")}`);
+  if(b.surv.length){const s=b.surv[b.surv.length-1];L.push(`Surveillance ${s.h} : ${[s.fr&&"FR "+s.fr,s.spo2&&"SpO2 "+s.spo2+" %",s.fc&&"FC "+s.fc,s.pa&&"PA "+s.pa,s.cons,s.evo].filter(Boolean).join(", ")}`)}
+  if(r1.renforts.length)L.push(`Renforts : ${r1.renforts.join(", ")}`);
+  if(b.tx.consignes)L.push(`Consignes reçues : ${b.tx.consignes}`);
+  if(b.tx.dest)L.push(`Destination : ${b.tx.dest}`);
+  if(b.notes)L.push(`Notes : ${b.notes}`);
+  return L.join("\n");
+}
+
+/* Champs */
+const get=p=>{const[s,k]=p.split(".");return s?B[s][k]:B[k]};
+function fld(path,lab,o={}){
+  const v=get(path),warn=o.chk?check(B.r2,o.chk,v):null,id="f-"+path.replace(".","_");
+  const hint=(o.hint||warn)?`<span class="hint ${warn?"abn":""}">${warn?I("key","icon")+" "+esc(warn)+" · ":""}${esc(o.hint||"")}</span>`:"";
+  const cls=`field ${o.wide||o.area?"wide":""}`;
+  if(o.area)return `<div class="${cls}"><label for="${id}">${esc(lab)}</label><textarea id="${id}" data-p="${path}" placeholder="${esc(o.ph||"")}">${esc(v)}</textarea>${hint}</div>`;
+  if(o.sel)return `<div class="${cls}"><label for="${id}">${esc(lab)}</label><select id="${id}" data-p="${path}"><option value="">—</option>${o.sel.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("")}</select>${hint}</div>`;
+  const input=`<input id="${id}" data-p="${path}" ${o.num?'inputmode="decimal"':""} value="${esc(v)}" placeholder="${esc(o.ph||"")}" class="${warn?"abn":""}" autocomplete="off">`;
+  return `<div class="${cls}"><label for="${id}">${esc(lab)}</label>${o.unit?`<div class="unit">${input}<em>${esc(o.unit)}</em></div>`:input}${hint}</div>`;
+}
+function chk(path,items,danger){const[s,k]=path.split(".");const a=B[s][k];items=[...new Set([...items,...a])];
+  return `<div class="seg ${danger?"danger":""}">${items.map((it,i)=>`<label><input type="checkbox" data-c="${path}" value="${esc(it)}" ${a.includes(it)?"checked":""}>${esc(it)}</label>`).join("")}</div>`}
+const help=(id,txt)=>byId(id)?`<button class="linkbtn" data-fiche="${id}">${I("book")}${esc(txt)}</button>`:"";
+const LIST_DEFAULTS={
+ gestes:["Compression directe","Pansement compressif","Garrot","Gaze hémostatique","Désobstruction","PLS","Maintien de tête","RCP","DAE posé","Choc délivré","Oxygène","Aspiration","Collier cervical","Immobilisation","Refroidissement","Sucre"],
+ lesions:["Plaie","Hémorragie","Brûlure","Douleur","Déformation","Hématome","Corps étranger"],
+ renforts:["SAMU (15)","Sapeurs-pompiers (18)","Police (17)","Équipe supplémentaire","Moyen médical"],
+ respi:["Difficulté à respirer","Respiration bruyante","Sueurs","Cyanose","Tirage","Pauses respiratoires"],
+ circu:["Pâleur","Marbrures","Extrémités froides","Soif","Sueurs"],
+ neuro:["Perte de connaissance initiale","Désorientation","Agitation","Pupilles asymétriques","Paralysie","Convulsions"]};
+const LIST_LABELS={gestes:"Gestes rapides",lesions:"Types de lésions",renforts:"Renforts",respi:"Signes respiratoires",circu:"Signes circulatoires",neuro:"Signes neurologiques"};
+let LISTS=store.get("pse-lists",{});
+const L=k=>Array.isArray(LISTS[k])?LISTS[k]:LIST_DEFAULTS[k];
+const MENACES=["Hémorragie externe grave","Voies aériennes obstruées ou menacées","Ne réagit pas, respiration absente ou anormale"];
+
+function fill(obj,keys){return keys.filter(k=>{const v=obj[k];return Array.isArray(v)?v.length:v&&v!=="1"}).length}
+function progress(){return [
+  ["r1","1er",fill(B.r1,["nature","infos","danger","renforts","moyens"])+(B.r1.victimes?1:0),6],
+  ["r2","2e",fill(B.r2,["sexe","age","position","menaces","plainte","rachis"]),6],
+  ["r3","3e",fill(B.r3,["fr","spo2","fc","trc","pa","pouls","evda","glasgow"]),8],
+  ["r4","4e",fill(B.r4,["mecanisme","P","Q","R","S","T","M","H","Tt","A","examen"]),11],
+  ["sv","Surv.",Math.min(B.surv.length,2),2],
+  ["tx","Trans.",fill(B.tx,["motif","consignes","dest"]),3]]}
+function sec(id,badge,title,sub,body,alt){
+  const p=progress().find(x=>x[0]===id);
+  return `<details class="sec" id="sec-${id}" data-sec="${id}" ${openSecs.includes(id)?"open":""}><summary><span class="badge ${alt?"alt":""}">${badge}</span><span class="grow"><h2>${title}</h2><span class="small muted">${sub}</span></span>${p?`<span class="count">${Math.min(p[2],p[3])}/${p[3]}</span>`:""}${I("chev","icon chev")}</summary><div class="sec-body">${body}</div></details>`}
+
+function survInterval(){return detresses().length?5:10}
+function lastCheck(){const s=B.surv[B.surv.length-1];return s&&s.ts?s.ts:new Date(B.start).getTime()}
+
+function viewBilan(){
+  const d=detresses(),cat=ageCat(B.r2),n=NORMS[cat],pr=progress(),started=new Date(B.start);
+  app.innerHTML=`<header class="topbar"><div class="wrap">
+     <div class="row between"><div><div class="eyebrow">Bilan en cours · débuté ${fmtDate(started)} à ${hhmm(started)}</div><h1>Bilan victime</h1></div>
+       <button class="iconbtn" id="new">${I("archive")}Terminer</button></div>
+   </div></header>
+   <div class="statusbar"><div class="wrap">
+     <div class="stat"><span>Intervention</span><b id="chrono">00:00</b></div>
+     <div class="stat" id="survStat"><span id="survLbl">Surveillance</span><b id="survT">—</b></div>
+     ${garrotTs()?`<div class="stat due"><span>Garrot posé</span><b id="garrotT">00:00</b></div>`:`<div class="stat"><span>Détresses</span><b>${d.length}</b></div>`}
+   </div></div>
+   <main class="wrap stack">
+    <div id="confirmNew" class="card confirm" hidden><h2>Terminer ce bilan ?</h2><p>Il sera rangé dans l'historique et un bilan vierge s'ouvrira. Vous pourrez le reprendre plus tard.</p><div class="row"><button class="btn" id="yesNew">${I("archive")}Ranger et commencer un nouveau</button><button class="btn secondary" id="noNew">Annuler</button></div></div>
+    <nav class="stepper" aria-label="Avancement du bilan">${pr.map(([id,l,v,t])=>`<a href="#sec-${id}" data-open="${id}" class="${v>=t?"done":v>0?"part":""}"><i></i>${l}</a>`).join("")}</nav>
+    ${d.length?`<div class="alert" role="alert">${I("key")}<div><b>${d.map(esc).join(" · ")}</b><p>Demande d'avis médical ou de renfort sans délai, en parallèle des gestes. Surveillance toutes les 5 minutes.</p></div></div>`:""}
+    <div class="grid">${fld(".lieu","Lieu",{ph:"Adresse, repère"})}${fld(".motif","Motif de départ",{ph:"Chute, malaise…"})}</div>
+
+    ${sec("r1","1","1er regard","La situation : danger, victimes, renforts",`
+      <div class="grid">${fld("r1.nature","Que s'est-il passé ?",{sel:["Accident","Maladie / malaise","Intoxication","Violence","Accouchement","Autre"]})}${fld("r1.infos","Infos de départ correctes ?",{sel:["Oui","Non, corrigées"]})}${fld("r1.danger","Danger",{sel:["Aucun","Persistant, maîtrisé","Persistant, non maîtrisé"]})}${fld("r1.victimes","Nombre de victimes",{num:1})}</div>
+      <div class="sub"><span class="lbl">Renforts demandés</span>${chk("r1.renforts",L("renforts"))}</div>
+      ${fld("r1.moyens","Dangers, mesures de sécurité, moyens",{area:1,ph:"Balisage, coupure d'énergie, moyens suffisants ?"})}`)}
+
+    ${sec("r2","2","2e regard","Vers la victime : menaces vitales",`
+      <div class="grid">${fld("r2.sexe","Sexe",{sel:["Femme","Homme","Inconnu"]})}${fld("r2.age","Âge",{num:1})}${fld("r2.ageUnit","Unité d'âge",{sel:["ans","mois"]})}${fld("r2.position","Position trouvée",{sel:["Debout","Assise","Allongée sur le dos","Sur le ventre","Sur le côté"]})}</div>
+      <div class="sub"><span class="lbl">Menace vitale immédiate</span>${chk("r2.menaces",MENACES,true)}</div>
+      <div class="grid">${fld("r2.plainte","Plainte principale",{wide:1,ph:"Ce dont la victime se plaint"})}${fld("r2.rachis","Traumatisme du rachis suspecté",{sel:["Non","Oui"],hint:"Si oui : stabiliser la tête"})}</div>
+      <div class="help-row">${help("hemorragie-externe","Hémorragie")}${help("obstruction-voies-aeriennes","Obstruction")}${help("arret-cardiaque","Arrêt cardiaque")}${help("perte-de-connaissance","Perte de connaissance")}</div>`)}
+
+    ${sec("r3","3","3e regard","Les fonctions vitales",`
+      <p class="small muted">Repères pour un <b>${cat}</b>, d'après l'âge saisi.</p>
+      <div class="sub"><span class="sub-h">${I("pulse")}Respiratoire</span>
+        <div class="grid">${fld("r3.fr","Fréquence respiratoire",{num:1,chk:"fr",unit:"/min",hint:`normale ${n.fr[0]} à ${n.fr[1]}`})}${fld("r3.spo2","SpO2",{num:1,chk:"spo2",unit:"%",hint:"normale ≥ 94"})}</div>
+        ${chk("r3.respi",L("respi"),true)}</div>
+      <div class="sub"><span class="sub-h">${I("heart")}Circulatoire</span>
+        <div class="grid">${fld("r3.fc","Fréquence cardiaque",{num:1,chk:"fc",unit:"/min",hint:`normale ${n.fc[0]} à ${n.fc[1]}`})}${fld("r3.trc","Recoloration (TRC)",{num:1,chk:"trc",unit:"s",hint:"normal < 2"})}${fld("r3.pa","Pression artérielle",{ph:"120/80",unit:"mmHg"})}${fld("r3.pouls","Pouls",{sel:["Régulier","Irrégulier","Filant","Non perçu"]})}</div>
+        ${chk("r3.circu",L("circu"),true)}</div>
+      <div class="sub"><span class="sub-h">${I("eye")}Neurologique</span>
+        <div class="grid">${fld("r3.evda","Conscience (EVDA)",{sel:["Éveillé","Voix","Douleur","Aréactif"]})}${fld("r3.glasgow","Score de Glasgow",{num:1,chk:"glasgow",hint:"3 à 15, normal > 12"})}</div>
+        ${chk("r3.neuro",L("neuro"),true)}</div>
+      <div class="help-row">${help("valeurs-normales","Valeurs normales")}${help("detresse-respiratoire","Détresse respiratoire")}${help("detresse-circulatoire","Détresse circulatoire")}${help("detresse-neurologique","Détresse neurologique")}</div>`)}
+
+    ${sec("r4","4","4e regard","Compléter : interrogatoire, examen, mesures",`
+      ${fld("r4.mecanisme","Mécanisme ou histoire de la maladie",{area:1})}
+      <div class="sub"><span class="sub-h">Plainte · PQRST</span><div class="grid">${fld("r4.P","Provoqué par")}${fld("r4.Q","Qualité")}${fld("r4.R","Région, irradiation")}${fld("r4.S","Sévérité",{num:1,unit:"/10"})}${fld("r4.T","Temps, depuis quand")}</div></div>
+      <div class="sub"><span class="sub-h">Antécédents · MHTA</span><div class="grid">${fld("r4.M","Maladies")}${fld("r4.H","Hospitalisations")}${fld("r4.Tt","Traitements")}${fld("r4.A","Allergies")}</div></div>
+      ${fld("r4.examen","Examen de la tête aux pieds",{area:1,ph:"Plaies, brûlures, hématomes, déformations…"})}
+      <div class="grid">${fld("r4.gly","Glycémie",{num:1,chk:"gly",unit:"g/l",hint:"seuil 0,6"})}${fld("r4.temp","Température",{num:1,unit:"°C"})}${fld("r4.douleur","Douleur",{num:1,unit:"/10"})}${fld("r4.scores","Autres scores",{ph:"FAST, surface brûlée"})}</div>
+      <div class="sub"><span class="sub-h">Schéma des lésions</span><p class="small muted">Touchez la zone atteinte puis le type de lésion. La gauche de la victime est à droite du schéma de face.</p>${bodyMap()}</div>
+      <div class="help-row">${help("bilan-interrogatoire","PQRST et MHTA")}${help("avc","AVC (FAST)")}${help("brulures","Brûlures")}</div>`)}
+
+    ${sec("gs","+","Gestes réalisés","Touchez un geste : il est noté avec l'heure",`
+      <div class="gestes">${L("gestes").map(g=>`<button class="gbtn" data-geste="${esc(g)}">${I("plus")}${esc(g)}</button>`).join("")}</div>
+      ${B.gestes.length?`<div class="timeline">${B.gestes.map((g,i)=>`<div><span class="mono">${esc(g.h)}</span><span class="grow">${esc(g.g)}</span><button class="linkbtn" data-delg="${i}" aria-label="Retirer ${esc(g.g)}">${I("x")}</button></div>`).join("")}</div>`:`<p class="small muted">Aucun geste noté. L'heure de pose du garrot est notée automatiquement.</p>`}`,true)}
+
+    ${sec("sv","↻","Surveillance",`Toutes les ${survInterval()} min${d.length?" (détresse)":""}`,`
+      <div class="grid">
+        <div class="field"><label for="sfr">FR</label><div class="unit"><input id="sfr" inputmode="decimal"><em>/min</em></div></div>
+        <div class="field"><label for="sspo2">SpO2</label><div class="unit"><input id="sspo2" inputmode="decimal"><em>%</em></div></div>
+        <div class="field"><label for="sfc">FC</label><div class="unit"><input id="sfc" inputmode="decimal"><em>/min</em></div></div>
+        <div class="field"><label for="spa">PA</label><input id="spa" placeholder="120/80"></div>
+        <div class="field"><label for="scons">Conscience</label><select id="scons"><option value="">—</option><option>Éveillé</option><option>Voix</option><option>Douleur</option><option>Aréactif</option></select></div>
+        <div class="field wide"><label for="sevo">Évolution, gestes adaptés</label><input id="sevo" placeholder="Stable, s'aggrave, O2 augmenté…"></div>
+      </div>
+      <button class="btn" id="addSurv">${I("clock")}Enregistrer la mesure</button>
+      ${B.surv.length?`<div class="tablewrap"><table><thead><tr><th>Heure</th><th>FR</th><th>SpO2</th><th>FC</th><th>PA</th><th>Cons.</th><th>Évolution</th></tr></thead><tbody>${B.surv.map(s=>`<tr><td class="mono">${esc(s.h)}</td><td>${esc(s.fr)}</td><td>${esc(s.spo2)}</td><td>${esc(s.fc)}</td><td>${esc(s.pa)}</td><td>${esc(s.cons)}</td><td>${esc(s.evo)}</td></tr>`).join("")}</tbody></table></div>`:""}`,true)}
+
+    ${sec("tx",I("radio","icon"),"Transmission","Au médecin régulateur, sans interpréter",`
+      <div class="grid">${fld("tx.motif","Motif réel")}${fld("tx.dest","Destination, relais")}</div>
+      ${fld("tx.consignes","Consignes reçues du médecin régulateur",{area:1})}
+      ${fld(".notes","Notes libres",{area:1})}
+      <div class="row between"><span class="lbl">Message prêt à transmettre</span><span class="row"><button class="btn sm secondary" id="pdf">${I("archive")}PDF</button><button class="btn sm" id="copy">${I("copy")}Copier</button></span></div>
+      <pre class="transmit" id="tx">${esc(transmission())}</pre>
+      ${help("surveillance-transmission","Fiche transmission")}`,true)}
+
+    <p class="foot">Enregistré automatiquement sur ce téléphone uniquement.</p>
+   </main>`;
+  bindBilan();tick();
+}
+
+function tick(){
+  const c=$("#chrono");if(!c)return;
+  const now=Date.now();c.textContent=dur(now-new Date(B.start).getTime());
+  const g=$("#garrotT");if(g)g.textContent=dur(now-garrotTs());
+  const due=lastCheck()+survInterval()*60000-now,st=$("#survStat");
+  if(due<=0){st.classList.add("due");$("#survLbl").textContent="Surveillance";$("#survT").textContent="à faire"}
+  else{st.classList.remove("due");$("#survLbl").textContent="Prochaine surv.";$("#survT").textContent=dur(due)}
+}
+setInterval(tick,1000);
+
+function bindBilan(){
+  app.querySelectorAll("[data-p]").forEach(el=>{
+    const[s,k]=el.dataset.p.split(".");const upd=()=>{if(s)B[s][k]=el.value;else B[k]=el.value;saveB()};
+    el.addEventListener("input",()=>{upd();const t=$("#tx");if(t)t.textContent=transmission()});
+    el.addEventListener("change",()=>{upd();rerender()});
+  });
+  app.querySelectorAll("[data-c]").forEach(el=>el.onchange=()=>{const[s,k]=el.dataset.c.split(".");const a=B[s][k];el.checked?a.includes(el.value)||a.push(el.value):a.splice(a.indexOf(el.value),1);saveB();rerender()});
+  app.querySelectorAll("details.sec").forEach(d=>d.addEventListener("toggle",()=>{const id=d.dataset.sec;openSecs=openSecs.filter(x=>x!==id);if(d.open)openSecs.push(id);store.set("pse-open",openSecs)}));
+  app.querySelectorAll("[data-open]").forEach(a=>a.onclick=e=>{e.preventDefault();const d=$("#sec-"+a.dataset.open);d.open=true;d.scrollIntoView({block:"start"})});
+  app.querySelectorAll("[data-fiche]").forEach(b=>b.onclick=()=>openFiche(b.dataset.fiche));
+  app.querySelectorAll("[data-geste]").forEach(b=>b.onclick=()=>{const h=hhmm();B.gestes.push({g:b.dataset.geste,h,ts:Date.now()});if(b.dataset.geste==="RCP"&&!B.rcp)B.rcp={start:Date.now(),cyc:0};saveB();rerender();toast(b.dataset.geste==="RCP"?`RCP · ${h} · minuteur lancé`:`${b.dataset.geste} · ${h}`)});
+  bindBody();
+  app.querySelectorAll("[data-delg]").forEach(b=>b.onclick=()=>{B.gestes.splice(+b.dataset.delg,1);saveB();rerender()});
+  $("#addSurv").onclick=()=>{const s={h:hhmm(),ts:Date.now(),fr:$("#sfr").value,spo2:$("#sspo2").value,fc:$("#sfc").value,pa:$("#spa").value,cons:$("#scons").value,evo:$("#sevo").value};
+    if(![s.fr,s.spo2,s.fc,s.pa,s.cons,s.evo].some(Boolean)){toast("Saisissez au moins une valeur");return}B.surv.push(s);saveB();rerender();toast(`Mesure de ${s.h} enregistrée`)};
+  $("#copy").onclick=()=>copyText(transmission(),$("#tx"));
+  $("#pdf").onclick=()=>exportPDF(B);
+  $("#new").onclick=()=>{$("#confirmNew").hidden=false;window.scrollTo({top:0})};
+  $("#noNew").onclick=()=>{$("#confirmNew").hidden=true};
+  $("#yesNew").onclick=()=>{const ok=archive(B);B=EMPTY();saveB();openSecs=["r1","r2","gs"];store.set("pse-open",openSecs);go({});toast(ok?"Bilan rangé dans l'historique":"Nouveau bilan")};
+}
+let rr=0;function rerender(){if(rr)return;rr=setTimeout(()=>{rr=0;const y=window.scrollY,id=document.activeElement&&document.activeElement.id;render();window.scrollTo({top:y,behavior:"instant"});if(id){const el=document.getElementById(id);if(el&&el.focus)el.focus({preventScroll:true})}},0)}
+
+/* ================= HISTORIQUE ================= */
+function viewHist(){
+  const T=terms(S.hq);
+  const list=H.filter(b=>!T.length||T.every(t=>norm(transmission(hydrate(b))).includes(t)));
+  const groups={};list.forEach(b=>{const k=new Date(b.start).toLocaleDateString("fr-FR",{month:"long",year:"numeric"});(groups[k]=groups[k]||[]).push(b)});
+  app.innerHTML=`<header class="topbar"><div class="wrap">
+     <div><div class="eyebrow">Sur ce téléphone</div><h1>Historique des bilans</h1></div>
+     ${H.length?`<div class="search">${I("search")}<input id="hq" type="search" placeholder="Rechercher : motif, lieu, geste…" value="${esc(S.hq)}" autocomplete="off" aria-label="Rechercher dans l'historique"></div>`:""}
+   </div></header>
+   <main class="wrap stack">
+    ${!H.length?`<div class="card empty"><h2>Aucun bilan rangé</h2><p>Quand vous touchez « Terminer » dans l'onglet Bilan, le bilan est rangé ici avec sa transmission.</p><button class="btn" id="toBilan" style="align-self:center">${I("clip")}Ouvrir le bilan en cours</button></div>`
+     :!list.length?`<div class="card empty"><p>Aucun bilan ne correspond à « ${esc(S.hq)} ».</p></div>`
+     :Object.entries(groups).map(([k,bs])=>`<div class="section-title"><span class="eyebrow">${esc(k)}</span><span class="small muted mono">${bs.length}</span></div><div class="list">${bs.map(b0=>{const b=hydrate(b0),l=label(b),d=detresses(b).length;return `<button class="item hitem" data-h="${esc(b.id)}"><span class="grow"><span class="meta"><span class="mono">${fmtDate(b.start)} · ${hhmm(b.start)}</span>${d?`<span class="row" style="gap:4px;color:var(--red);font-weight:600"><span class="dot"></span>${d} détresse${d>1?"s":""}</span>`:""}</span><h3>${esc(l.t)}</h3><span class="sum">${esc([l.v,b.lieu,b.gestes.length?b.gestes.length+" geste(s)":""].filter(Boolean).join(" · ")||"Sans détail")}</span></span>${I("chev","icon chev")}</button>`}).join("")}</div>`).join("")}
+    ${H.length?`<p class="foot">Ces bilans contiennent des données de santé. Ils restent sur ce téléphone : supprimez ceux dont vous n'avez plus besoin.</p>`:""}
+   </main>`;
+  const q=$("#hq");if(q)q.oninput=()=>{S.hq=q.value;persist();const pos=q.selectionStart;viewHist();const n=$("#hq");n.focus();n.setSelectionRange(pos,pos)};
+  const tb=$("#toBilan");if(tb)tb.onclick=()=>go({tab:"bilan"});
+  app.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>go({histId:b.dataset.h}));
+}
+function viewHistItem(){
+  const b0=H.find(x=>x.id===S.histId);if(!b0){go({histId:null});return}
+  const b=hydrate(b0),l=label(b),txt=transmission(b),d=detresses(b);
+  app.innerHTML=`<header class="topbar"><div class="wrap">
+     <button class="back" id="back">${I("back")} Historique</button>
+     <div><div class="eyebrow">${fmtDate(b.start)} · ${hhmm(b.start)}${b.end?" → "+hhmm(b.end):""}</div><h1>${esc(l.t)}</h1></div>
+     ${l.v||b.lieu?`<p class="resume">${esc([l.v,b.lieu].filter(Boolean).join(" · "))}</p>`:""}
+   </div></header>
+   <main class="wrap stack">
+    ${d.length?`<div class="alert">${I("key")}<div><b>${d.map(esc).join(" · ")}</b></div></div>`:""}
+    <section class="card"><div class="row between"><div class="blk-h">${I("radio")}<h2>Transmission</h2></div><span class="row"><button class="btn sm secondary" id="pdfH">${I("archive")}PDF</button><button class="btn sm" id="copyH">${I("copy")}Copier</button></span></div><pre class="transmit" id="txH">${esc(txt)}</pre></section>
+    ${b.gestes.length?`<section class="card"><div class="blk-h">${I("plus")}<h2>Gestes</h2></div><div class="timeline">${b.gestes.map(g=>`<div><span class="mono">${esc(g.h)}</span><span class="grow">${esc(g.g)}</span></div>`).join("")}</div></section>`:""}
+    ${b.surv.length?`<section class="card"><div class="blk-h">${I("clock")}<h2>Surveillance</h2></div><div class="tablewrap"><table><thead><tr><th>Heure</th><th>FR</th><th>SpO2</th><th>FC</th><th>PA</th><th>Cons.</th><th>Évolution</th></tr></thead><tbody>${b.surv.map(s=>`<tr><td class="mono">${esc(s.h)}</td><td>${esc(s.fr)}</td><td>${esc(s.spo2)}</td><td>${esc(s.fc)}</td><td>${esc(s.pa)}</td><td>${esc(s.cons)}</td><td>${esc(s.evo)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
+    <div class="row"><button class="btn secondary grow" id="reopen">${I("redo")}Reprendre ce bilan</button><button class="btn secondary" id="del">${I("trash")}Supprimer</button></div>
+    <div id="confirmDel" class="card confirm" hidden><h2>Supprimer ce bilan ?</h2><p>Il sera effacé définitivement de ce téléphone.</p><div class="row"><button class="btn danger" id="yesDel">${I("trash")}Supprimer définitivement</button><button class="btn secondary" id="noDel">Annuler</button></div></div>
+   </main>`;
+  $("#back").onclick=()=>go({histId:null});
+  $("#copyH").onclick=()=>copyText(txt,$("#txH"));
+  $("#pdfH").onclick=()=>exportPDF(b);
+  $("#reopen").onclick=()=>{archive(B);H=H.filter(x=>x.id!==b.id);saveH();B=b;delete B.end;saveB();go({tab:"bilan",histId:null});toast("Bilan repris")};
+  $("#del").onclick=()=>{$("#confirmDel").hidden=false;$("#confirmDel").scrollIntoView({block:"center"})};
+  $("#noDel").onclick=()=>{$("#confirmDel").hidden=true};
+  $("#yesDel").onclick=()=>{H=H.filter(x=>x.id!==b.id);saveH();go({histId:null});toast("Bilan supprimé")};
+}
+
+/* Migration : historique déjà enregistré par la version précédente */
+/* ================= Garrot ================= */
+function garrotTs(b=B){const g=b.gestes.filter(x=>x.g==="Garrot"&&x.ts);return g.length?g[0].ts:0}
+
+/* ================= Schéma du corps ================= */
+const ZONES={
+ face:[["Tête","c",60,22,15],["Cou","r",53,38,14,10],["Thorax","r",38,49,44,40],["Abdomen","r",40,90,40,28],["Bassin","r",38,119,44,22],
+  ["Bras droit","r",21,50,15,40],["Avant-bras et main droits","r",14,92,15,54],["Bras gauche","r",84,50,15,40],["Avant-bras et main gauches","r",91,92,15,54],
+  ["Cuisse droite","r",40,143,19,52],["Jambe et pied droits","r",41,197,17,58],["Cuisse gauche","r",61,143,19,52],["Jambe et pied gauches","r",62,197,17,58]],
+ dos:[["Arrière de la tête","c",60,22,15],["Nuque","r",53,38,14,10],["Haut du dos","r",38,49,44,40],["Bas du dos","r",40,90,40,28],["Fesses","r",38,119,44,22],
+  ["Bras gauche (dos)","r",21,50,15,40],["Avant-bras et main gauches (dos)","r",14,92,15,54],["Bras droit (dos)","r",84,50,15,40],["Avant-bras et main droits (dos)","r",91,92,15,54],
+  ["Cuisse gauche (arrière)","r",40,143,19,52],["Jambe et mollet gauches","r",41,197,17,58],["Cuisse droite (arrière)","r",61,143,19,52],["Jambe et mollet droits","r",62,197,17,58]]};
+let selZone=null;
+function bodySvg(view){
+  return `<svg viewBox="0 0 120 262" role="group" aria-label="Schéma ${view==="face"?"de face":"de dos"}">
+   <text class="side" x="4" y="258">${view==="face"?"Droite":"Gauche"}</text><text class="side" x="116" y="258" text-anchor="end">${view==="face"?"Gauche":"Droite"}</text>
+   ${ZONES[view].map(([name,t,x,y,w,h])=>{const n=B.lesions.filter(l=>l.zone===name).length;const cls=`z ${n?"has":""} ${selZone===name?"sel":""}`;
+     const shape=t==="c"?`<circle class="${cls}" cx="${x}" cy="${y}" r="${w}" data-zone="${esc(name)}" tabindex="0" role="button" aria-label="${esc(name)}${n?`, ${n} lésion(s)`:""}"/>`
+       :`<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="7" data-zone="${esc(name)}" tabindex="0" role="button" aria-label="${esc(name)}${n?`, ${n} lésion(s)`:""}"/>`;
+     const cx=t==="c"?x:x+w/2,cy=t==="c"?y+3:y+h/2+3;
+     return shape+(n?`<text x="${cx}" y="${cy}" text-anchor="middle">${n}</text>`:"")}).join("")}
+  </svg>`}
+function bodyMap(){
+  return `<div class="bodymap"><figure>${bodySvg("face")}<figcaption>Face</figcaption></figure><figure>${bodySvg("dos")}<figcaption>Dos</figcaption></figure></div>
+   ${selZone?`<div class="picker"><div class="row between"><b>${esc(selZone)}</b><button class="linkbtn" id="zClose">${I("x")}Fermer</button></div><div class="chips">${L("lesions").map(t=>`<button class="chip" data-les="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`:""}
+   ${B.lesions.length?`<div class="timeline">${B.lesions.map((l,i)=>`<div><span class="grow"><b>${esc(l.zone)}</b> · ${esc(l.type)}</span><span class="mono small muted">${esc(l.h||"")}</span><button class="linkbtn" data-dell="${i}" aria-label="Retirer">${I("x")}</button></div>`).join("")}</div>`:""}`}
+function bindBody(){
+  app.querySelectorAll("[data-zone]").forEach(z=>{const f=()=>{selZone=selZone===z.dataset.zone?null:z.dataset.zone;rerender()};z.addEventListener("click",f);z.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+  app.querySelectorAll("[data-les]").forEach(b=>b.onclick=()=>{B.lesions.push({zone:selZone,type:b.dataset.les,h:hhmm()});toast(`${selZone} · ${b.dataset.les}`);selZone=null;saveB();rerender()});
+  app.querySelectorAll("[data-dell]").forEach(b=>b.onclick=()=>{B.lesions.splice(+b.dataset.dell,1);saveB();rerender()});
+  const zc=$("#zClose");if(zc)zc.onclick=()=>{selZone=null;rerender()};
+}
+function lesionSummary(b){const m={};b.lesions.forEach(l=>{(m[l.zone]=m[l.zone]||[]).push(l.type.toLowerCase())});return Object.entries(m).map(([z,t])=>`${z} (${[...new Set(t)].join(", ")})`).join(" ; ")}
+
+/* ================= Minuteur RCP ================= */
+const CYCLE=120000;let lastCycle=-1,metro=null;
+function drawRcpBar(){
+  const bar=$("#rcpbar");document.body.classList.toggle("has-rcp",!!B.rcp);
+  if(!B.rcp){bar.hidden=true;stopMetro();return}
+  bar.hidden=false;
+  bar.innerHTML=`<div class="wrap">${I("heart")}<div class="grow"><b id="rcpT">00:00</b><span id="rcpN">Analyse / relais dans 2:00</span></div><button id="rcpM" aria-pressed="${!!metro}">${metro?"Métronome on":"Métronome"}</button><button id="rcpStop">Arrêter</button></div>`;
+  $("#rcpStop").onclick=()=>{const h=hhmm();B.gestes.push({g:`Fin RCP (${dur(Date.now()-B.rcp.start)})`,h,ts:Date.now()});B.rcp=null;saveB();stopMetro();render();toast(`RCP arrêtée à ${h}`)};
+  $("#rcpM").onclick=()=>{metro?stopMetro():startMetro();drawRcpBar()};
+  rcpTick();
+}
+function rcpTick(){
+  if(!B.rcp)return;const t=$("#rcpT");if(!t)return;const el=Date.now()-B.rcp.start;const cyc=Math.floor(el/CYCLE);
+  t.textContent=dur(el);$("#rcpN").textContent=`Cycle ${cyc+1} · analyse / relais dans ${dur(CYCLE-el%CYCLE)}`;
+  if(lastCycle!==-1&&cyc>lastCycle){const bar=$("#rcpbar");bar.classList.remove("flash");void bar.offsetWidth;bar.classList.add("flash");toast("2 minutes : analyse DAE et relais au massage");try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+  lastCycle=cyc;
+}
+function startMetro(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const beep=()=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.06);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.07)};
+  metro={ctx,id:setInterval(beep,60000/110)};beep()}catch(e){toast("Son indisponible sur cet appareil")}}
+function stopMetro(){if(metro){clearInterval(metro.id);try{metro.ctx.close()}catch(e){}metro=null}}
+setInterval(rcpTick,500);
+
+/* ================= Export PDF ================= */
+function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+const localSave={save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return{status:"saved"}}};
+let dlNs;const dl=async()=>{if(PWA)return localSave;if(dlNs===undefined){try{dlNs=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){dlNs=null}}return dlNs};
+const pdfSafe=t=>String(t).replace(/[≥]/g,">=").replace(/[≤]/g,"<=").replace(/[→]/g,"->").replace(/[’]/g,"'").replace(/[↻]/g,"").replace(/[^\x00-\xFF€œŒ–—…·]/g,"");
+async function exportPDF(b){
+  const d=await dl();
+  const name=`bilan-${new Date(b.start).toISOString().slice(0,16).replace(/[T:]/g,"-")}`;
+  if(!d){toast("Export indisponible ici : utilisez Copier");return}
+  let blob;
+  try{
+    if(!(window.jspdf&&window.jspdf.jsPDF)){toast("Préparation du PDF…");await loadScript(PWA?"vendor/jspdf.umd.min.js":"https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")}
+    const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});const W=210,M=16;let y=18;
+    doc.setFillColor(20,40,90);doc.rect(0,0,W,26,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("Fiche bilan victime",M,13);
+    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text(pdfSafe(`${fmtDate(b.start)} · ${hhmm(b.start)}${b.lieu?" · "+b.lieu:""}`),M,20);
+    y=36;doc.setTextColor(16,27,51);
+    const add=(title,lines)=>{if(!lines.length)return;if(y>265){doc.addPage();y=18}doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(226,86,11);doc.text(pdfSafe(title.toUpperCase()),M,y);y+=6;doc.setTextColor(16,27,51);doc.setFont("helvetica","normal");doc.setFontSize(10);
+      lines.forEach(l=>{doc.splitTextToSize(pdfSafe(l),W-2*M).forEach(t=>{if(y>282){doc.addPage();y=18}doc.text(t,M,y);y+=5})});y+=4};
+    add("Transmission",transmission(b).split("\n"));
+    if(b.gestes.length)add("Gestes horodatés",b.gestes.map(g=>`${g.h}  ${g.g}`));
+    if(b.surv.length)add("Surveillance",b.surv.map(s=>`${s.h}  ${[s.fr&&"FR "+s.fr,s.spo2&&"SpO2 "+s.spo2+" %",s.fc&&"FC "+s.fc,s.pa&&"PA "+s.pa,s.cons,s.evo].filter(Boolean).join(" · ")}`));
+    if(b.lesions.length)add("Lésions",b.lesions.map(l=>`${l.zone} : ${l.type}`));
+    doc.setFontSize(8);doc.setTextColor(90,102,128);doc.text("Document établi par le secouriste. Données de santé : à conserver et transmettre selon les règles en vigueur.",M,290);
+    blob=doc.output("blob");
+  }catch(e){toast("PDF impossible hors connexion : export en texte");try{await d.save({filename:name+".txt",data:transmission(b)})}catch(_){}return}
+  try{await d.save({filename:name+".pdf",data:blob});toast("PDF enregistré")}catch(e){if(e&&e.code==="declined")return;toast("Enregistrement impossible ici : utilisez Copier")}
+}
+
+/* ================= OUTILS ================= */
+const APP_URL=PWA?location.origin+location.pathname.replace(/index\.html$/,""):"https://claude.ai/artifact/7vYDshK2rJVq269dYVKcYk";
+let installEvt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(S.tab==="outils"&&!S.tool)render()});
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(PWA&&"serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+const NUMS=[["15","SAMU","Urgence médicale"],["18","Sapeurs-pompiers","Incendie, accident, secours"],["112","Numéro d'urgence européen","Depuis n'importe quel pays de l'UE"],["17","Police / gendarmerie","Danger, violence"],["114","Urgences sourds et malentendants","SMS, visio, tchat"],["196","Secours en mer","Depuis la mer ou le littoral"],["115","Samu social","Personne sans abri en difficulté"],["3114","Prévention du suicide","24 h/24, gratuit"]];
+let CONTACTS=store.get("pse-contacts",[]);
+let N=store.get("pse-novi",null);
+const TRI={noir:"Noir",rouge:"Rouge",jaune:"Jaune",vert:"Vert"};
+function viewOutils(){
+  if(S.tool==="contacts")return viewContacts();
+  if(S.tool==="novi")return viewNovi();
+  if(S.tool==="rcp")return viewRcp();
+  if(S.tool==="perso")return viewPerso();
+  const tile=(id,ic,t,sub)=>`<button class="theme" data-tool="${id}"><span class="ti">${I(ic)}</span><h3>${t}</h3><span class="small muted">${sub}</span></button>`;
+  app.innerHTML=`<header class="topbar"><div class="wrap"><div><div class="eyebrow">Sur le terrain</div><h1>Outils</h1></div></div></header>
+  <main class="wrap stack">
+   <div class="tools">
+    ${tile("rcp","heart","Minuteur RCP",B.rcp?"En cours":"Cycles de 2 min, métronome")}
+    ${tile("novi","users","Nombreuses victimes",N&&N.vics.length?`${N.vics.length} victime(s) repérée(s)`:"Repérage par couleur")}
+    ${tile("contacts","radio","Contacts utiles","Numéros d'urgence et contacts perso")}
+    ${tile("perso","pen","Personnaliser","Listes du bilan, sauvegarde")}
+    <button class="theme" data-share><span class="ti">${I("copy")}</span><h3>Partager l'appli</h3><span class="small muted">Lien et QR code pour l'équipe</span></button>
+   </div>
+   <section class="card" id="share" hidden></section>
+   <section class="card"><div class="blk-h">${I("eye")}<h2>Apparence</h2></div>
+    <div class="seg3" role="group" aria-label="Thème">${[["auto","Auto"],["light","Clair"],["dark","Sombre"]].map(([v,l])=>`<button data-th="${v}" aria-pressed="${THEME===v}">${l}</button>`).join("")}</div>
+    <p class="small muted">« Auto » suit le réglage du téléphone. Le mode sombre limite l'éblouissement la nuit.</p></section>
+   <section class="card"><div class="blk-h">${I("info")}<h2>Hors connexion</h2></div>
+    ${PWA?`<p class="small">${isStandalone()?"L'appli est installée : tout fonctionne sans réseau, export PDF compris. Fiches, bilans et historique restent sur ce téléphone.":"Installez l'appli sur l'écran d'accueil pour l'utiliser sans réseau, comme une appli classique."}</p>${!isStandalone()?(installEvt?`<button class="btn" id="install">${I("plus")}Installer l'appli</button>`:isIOS?`<p class="small"><b>Sur iPhone :</b> dans Safari, touchez le bouton Partager puis « Sur l'écran d'accueil ».</p>`:`<p class="small"><b>Sur Android :</b> dans Chrome, menu ⋮ puis « Installer l'application ».</p>`):""}`:`<p class="small">Une fois ouverte, l'appli continue de fonctionner sans réseau : fiches, bilan, minuteurs et historique sont enregistrés sur ce téléphone. Il faut du réseau pour l'ouvrir la première fois et pour l'export PDF.</p>`}</section>
+   <p class="foot">Aide-mémoire PSE · contenu RTN DGSCGC 07-2026</p>
+  </main>`;
+  app.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>go({tool:b.dataset.tool}));
+  app.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{THEME=b.dataset.th;store.set("pse-theme",THEME);applyTheme();render()});
+  $("[data-share]").onclick=showShare;
+  const ib=$("#install");if(ib)ib.onclick=async()=>{installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;render()};
+}
+async function showShare(){
+  const box=$("#share");box.hidden=false;
+  box.innerHTML=`<div class="blk-h">${I("copy")}<h2>Partager l'appli</h2></div><div class="qr" id="qr"><p class="small" style="color:#333;text-align:center">QR code…</p></div><div class="urlbox" id="url">${APP_URL}</div><button class="btn" id="cpurl">${I("copy")}Copier le lien</button><p class="small muted">${PWA?"Vos coéquipiers scannent le QR code, puis installent l'appli sur leur écran d'accueil.":"Vos coéquipiers peuvent ouvrir ce lien seulement si la propriétaire de l'appli l'a partagé (menu Partager de la page)."} Chacun garde ses propres bilans sur son téléphone.</p>`;
+  $("#cpurl").onclick=()=>{const sel=()=>{const r=document.createRange();r.selectNodeContents($("#url"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Lien sélectionné : copiez-le")};try{navigator.clipboard.writeText(APP_URL).then(()=>toast("Lien copié"),sel)}catch(e){sel()}};
+  box.scrollIntoView({block:"start"});
+  try{if(!window.qrcode)await loadScript(PWA?"vendor/qrcode.min.js":"https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js");const q=window.qrcode(0,"M");q.addData(APP_URL);q.make();$("#qr").innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$("#qr").hidden=true}
+}
+function backBar(t,sub){return `<header class="topbar"><div class="wrap"><button class="back" id="tback">${I("back")} Outils</button><div><div class="eyebrow">${sub}</div><h1>${t}</h1></div></div></header>`}
+function viewContacts(){
+  app.innerHTML=backBar("Contacts utiles","Numéros")+`<main class="wrap stack">
+   <div class="section-title"><span class="eyebrow">Numéros d'urgence (France)</span></div>
+   <div class="list">${NUMS.map(([n,t,s])=>`<div class="contact"><span class="num">${n}</span><span class="grow"><b>${t}</b><span class="small muted" style="display:block">${s}</span></span><a class="btn sm" href="tel:${n}">Appeler</a></div>`).join("")}</div>
+   <div class="card"><div class="blk-h">${I("flame")}<h2>Centre antipoison</h2></div><p class="small">Le numéro dépend de votre région. Ajoutez celui de votre secteur ci-dessous pour l'avoir sous la main. En cas de détresse vitale, appelez le 15.</p></div>
+   <div class="section-title"><span class="eyebrow">Mes contacts</span></div>
+   ${CONTACTS.length?`<div class="list">${CONTACTS.map((c,i)=>`<div class="contact"><span class="grow"><b>${esc(c.nom)}</b><span class="mono small muted" style="display:block">${esc(c.num)}</span></span><a class="btn sm" href="tel:${esc(c.num.replace(/[^\d+]/g,""))}">Appeler</a><button class="linkbtn" data-delc="${i}" aria-label="Supprimer ${esc(c.nom)}">${I("trash")}</button></div>`).join("")}</div>`:`<p class="small muted">Chef de poste, centre antipoison de votre région, régulation locale…</p>`}
+   <form class="card" id="addC"><div class="grid"><div class="field"><label for="cnom">Nom</label><input id="cnom" required placeholder="Chef de poste"></div><div class="field"><label for="cnum">Numéro</label><input id="cnum" required inputmode="tel" placeholder="06 12 34 56 78"></div></div><button class="btn" type="submit">${I("plus")}Ajouter le contact</button></form>
+   <p class="small muted">Si « Appeler » ne fait rien, composez le numéro affiché.</p>
+  </main>`;
+  $("#tback").onclick=()=>go({tool:null});
+  $("#addC").onsubmit=e=>{e.preventDefault();const nom=$("#cnom").value.trim(),num=$("#cnum").value.trim();if(!nom||!num)return;CONTACTS.push({nom,num});store.set("pse-contacts",CONTACTS);render();toast("Contact ajouté")};
+  app.querySelectorAll("[data-delc]").forEach(b=>b.onclick=()=>{CONTACTS.splice(+b.dataset.delc,1);store.set("pse-contacts",CONTACTS);render()});
+}
+function viewRcp(){
+  app.innerHTML=backBar("Minuteur RCP","Arrêt cardiaque")+`<main class="wrap stack">
+   <section class="card"><div class="bigtimer" id="bigT">${B.rcp?dur(Date.now()-B.rcp.start):"00:00"}</div>
+    <p class="small muted" style="text-align:center">Alerte toutes les 2 minutes pour l'analyse du DAE et le relais au massage. Le métronome bat à 110 par minute.</p>
+    ${B.rcp?`<p style="text-align:center">Le minuteur tourne : le bandeau rouge reste visible dans tous les onglets.</p>`:`<button class="btn block" id="rcpGo">${I("heart")}Démarrer la RCP maintenant</button>`}
+   </section>
+   <section class="card"><div class="blk-h">${I("list")}<h2>Repères</h2></div><ul class="bul"><li>Adulte 30/2, enfant et nourrisson 15/2.</li><li>100 à 120 compressions par minute, relâchement complet.</li><li>Reprendre les compressions dès le choc délivré ou non.</li></ul>${help("arret-cardiaque","Fiche arrêt cardiaque")}</section>
+  </main>`;
+  $("#tback").onclick=()=>go({tool:null});
+  const g=$("#rcpGo");if(g)g.onclick=()=>{const h=hhmm();B.rcp={start:Date.now(),cyc:0};B.gestes.push({g:"RCP",h,ts:Date.now()});saveB();lastCycle=-1;render();toast(`RCP démarrée à ${h}, notée dans le bilan`)};
+  app.querySelectorAll("[data-fiche]").forEach(b=>b.onclick=()=>openFiche(b.dataset.fiche));
+  clearInterval(viewRcp.t);viewRcp.t=setInterval(()=>{const t=$("#bigT");if(!t){clearInterval(viewRcp.t);return}if(B.rcp)t.textContent=dur(Date.now()-B.rcp.start)},500);
+}
+function noviText(){const c=k=>N.vics.filter(v=>v.c===k).length;
+  return [`NOMBREUSES VICTIMES · début ${hhmm(N.start)}`,`Total : ${N.vics.length} · Rouge ${c("rouge")} · Jaune ${c("jaune")} · Vert ${c("vert")} · Noir ${c("noir")}`,...N.vics.map(v=>`n°${v.n} ${TRI[v.c].toUpperCase()} (${v.h})${v.note?" : "+v.note:""}`)].join("\n")}
+function viewNovi(){
+  if(!N){N={start:Date.now(),vics:[]};store.set("pse-novi",N)}
+  const cnt=k=>N.vics.filter(v=>v.c===k).length,saveN=()=>store.set("pse-novi",N);
+  app.innerHTML=backBar("Nombreuses victimes",`Repérage · début ${hhmm(N.start)}`)+`<main class="wrap stack">
+   <p class="small muted">Touchez une couleur pour repérer une victime. Abordez-les une par une, gestes immédiats seulement, puis passez à la suivante.</p>
+   <div class="tri">${Object.entries(TRI).filter(([k])=>k!=="noir").concat([["noir","Noir"]]).map(([k,l])=>`<button class="${k}" data-add="${k}" aria-label="Ajouter une victime ${l}"><b>${cnt(k)}</b><span>${l}</span></button>`).join("")}</div>
+   <details class="card"><summary class="row between" style="cursor:pointer"><b>Critères de repérage</b>${I("chev","icon chev")}</summary>
+    <div class="crit"><i style="background:var(--t-rouge)"></i><span><b>Rouge</b> : perte de connaissance qui respire après libération des voies aériennes (PLS), hémorragie, ou consciente avec détresse vitale (FR &gt; 30 ou FC &gt; 120). Laisser sur place.</span>
+    <i style="background:var(--t-jaune)"></i><span><b>Jaune</b> : consciente sans détresse, ne peut pas se déplacer seule. Laisser dans sa position.</span>
+    <i style="background:var(--t-vert)"></i><span><b>Vert</b> : impliquée sans détresse, se déplace seule ou aidée. Diriger vers le point de regroupement.</span>
+    <i style="background:var(--t-noir)"></i><span><b>Noir</b> : décès sans aucun doute, ou perte de connaissance sans respiration après libération des voies aériennes. Ne pas déplacer.</span></div>
+    ${help("nombreuses-victimes","Fiche nombreuses victimes")}</details>
+   ${N.vics.length?`<div class="list">${N.vics.slice().reverse().map(v=>`<div class="vic"><span class="vnum ${v.c}">${v.n}</span><div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><div class="field"><label for="vc${v.n}">Couleur · ${esc(v.h)}</label><select id="vc${v.n}" data-vc="${v.n}">${Object.entries(TRI).map(([k,l])=>`<option value="${k}" ${k===v.c?"selected":""}>${l}</option>`).join("")}</select></div><div class="field"><label for="vn${v.n}">Note, gestes</label><input id="vn${v.n}" data-vn="${v.n}" value="${esc(v.note)}" placeholder="Garrot cuisse G, PLS…"></div></div></div>`).join("")}</div>`:""}
+   <section class="card"><div class="row between"><div class="blk-h">${I("radio")}<h2>Point de situation</h2></div><button class="btn sm" id="ncopy">${I("copy")}Copier</button></div><pre class="transmit" id="ntx">${esc(noviText())}</pre></section>
+   <button class="btn secondary" id="nreset">${I("trash")}Clore le repérage</button>
+   <div id="nconf" class="card confirm" hidden><h2>Clore ce repérage ?</h2><p>La liste des victimes sera effacée de ce téléphone. Copiez le point de situation avant si besoin.</p><div class="row"><button class="btn danger" id="nyes">Effacer la liste</button><button class="btn secondary" id="nno">Annuler</button></div></div>
+  </main>`;
+  $("#tback").onclick=()=>go({tool:null});
+  app.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const n=(N.vics.reduce((m,v)=>Math.max(m,v.n),0))+1;N.vics.push({n,c:b.dataset.add,h:hhmm(),note:""});saveN();render();toast(`Victime n°${n} · ${TRI[b.dataset.add]}`)});
+  app.querySelectorAll("[data-vc]").forEach(s=>s.onchange=()=>{N.vics.find(v=>v.n==s.dataset.vc).c=s.value;saveN();rerender()});
+  app.querySelectorAll("[data-vn]").forEach(i=>i.oninput=()=>{N.vics.find(v=>v.n==i.dataset.vn).note=i.value;saveN();$("#ntx").textContent=noviText()});
+  app.querySelectorAll("[data-fiche]").forEach(b=>b.onclick=()=>openFiche(b.dataset.fiche));
+  $("#ncopy").onclick=()=>copyText(noviText(),$("#ntx"));
+  $("#nreset").onclick=()=>{$("#nconf").hidden=false};$("#nno").onclick=()=>{$("#nconf").hidden=true};
+  $("#nyes").onclick=()=>{N=null;store.set("pse-novi",null);go({tool:null});toast("Repérage clos")};
+}
+
+/* ================= Éditeur de fiche ================= */
+const NIVEAUX=["PSE 1","PSE 2","Hors tronc commun PSE (fiche RTN)"];
+function linesField(id,lab,arr,ph){return `<div class="field wide"><label for="${id}">${lab}</label><textarea id="${id}" rows="${Math.max(3,(arr||[]).length+1)}" placeholder="${esc(ph)}">${esc((arr||[]).join("\n"))}</textarea><span class="hint">Un élément par ligne.</span></div>`}
+function viewEdit(){
+  const isNew=S.edit==="new",f=isNew?{id:"",titre:"",theme:S.theme||THEMES[0]||"",niveau:"PSE 1",mots_cles:[],resume:"",signes:[],methode:[],points_cles:[],fiches_rtn:[]}:byId(S.edit);
+  if(!f){go({edit:null});return}
+  const base=FICHES_BASE.find(x=>x.id===f.id);
+  app.innerHTML=`<header class="topbar"><div class="wrap">
+     <button class="back" id="cancel">${I("back")} Annuler</button>
+     <div><div class="eyebrow">${isNew?"Nouvelle fiche":"Modifier la fiche"}</div><h1>${isNew?"Créer une fiche":esc(f.titre)}</h1></div></div></header>
+   <main class="wrap stack"><form class="stack" id="ef">
+    <div class="card"><div class="grid">
+      <div class="field wide"><label for="e-titre">Titre</label><input id="e-titre" required value="${esc(f.titre)}" placeholder="Ex. Pose d'un collier cervical"></div>
+      <div class="field"><label for="e-theme">Thème</label><input id="e-theme" list="e-themes" required value="${esc(f.theme)}"><datalist id="e-themes">${THEMES.map(t=>`<option value="${esc(t)}">`).join("")}</datalist></div>
+      <div class="field"><label for="e-niv">Niveau</label><select id="e-niv">${NIVEAUX.map(n=>`<option ${n===f.niveau?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+      <div class="field wide"><label for="e-res">Résumé</label><textarea id="e-res" rows="3">${esc(f.resume)}</textarea></div>
+      <div class="field wide"><label for="e-mc">Mots-clés pour la recherche</label><input id="e-mc" value="${esc((f.mots_cles||[]).join(", "))}" placeholder="collier, rachis, cervical"><span class="hint">Séparés par des virgules.</span></div>
+    </div></div>
+    <div class="card"><div class="grid">
+      ${linesField("e-sig","Signes",f.signes,"Un signe par ligne")}
+      ${linesField("e-met","Conduite à tenir (étapes)",f.methode,"Une étape par ligne, dans l'ordre")}
+      ${linesField("e-pts","Points clés",f.points_cles,"Un point par ligne")}
+      <div class="field wide"><label for="e-rtn">Fiches du référentiel</label><input id="e-rtn" value="${esc((f.fiches_rtn||[]).join(", "))}" placeholder="05FT04, 05PR01"></div>
+    </div></div>
+    ${f.tableau?`<p class="small muted">Le tableau de repères de cette fiche est conservé tel quel.</p>`:""}
+    <button class="btn block" type="submit">${I("check")}Enregistrer la fiche</button>
+   </form>
+   ${!isNew?`<div class="row">${f._edited&&base?`<button class="btn secondary grow" id="restore">${I("redo")}Revenir à la version d'origine</button>`:""}<button class="btn secondary grow" id="delF">${I("trash")}Supprimer la fiche</button></div>
+   <div id="confDelF" class="card confirm" hidden><h2>Supprimer « ${esc(f.titre)} » ?</h2><p>${base?"Elle disparaît de vos fiches. Vous pourrez la rétablir depuis Outils, Personnaliser.":"Votre fiche sera effacée définitivement de ce téléphone."}</p><div class="row"><button class="btn danger" id="yesDelF">Supprimer</button><button class="btn secondary" id="noDelF">Annuler</button></div></div>`:""}
+   </main>`;
+  $("#cancel").onclick=()=>go({edit:null});
+  const lines=id=>$(id).value.split("\n").map(x=>x.trim()).filter(Boolean),list=id=>$(id).value.split(",").map(x=>x.trim()).filter(Boolean);
+  $("#ef").onsubmit=e=>{e.preventDefault();
+    const nf={...(base||{}),...(isNew?{}:CUSTOM.edited[f.id]||{}),id:isNew?"perso-"+Date.now():f.id,titre:$("#e-titre").value.trim(),theme:$("#e-theme").value.trim(),niveau:$("#e-niv").value,resume:$("#e-res").value.trim(),mots_cles:list("#e-mc"),signes:lines("#e-sig"),methode:lines("#e-met"),points_cles:lines("#e-pts"),fiches_rtn:list("#e-rtn"),a_verifier:f.a_verifier||[]};
+    if(f.tableau)nf.tableau=f.tableau; delete nf._edited; delete nf._mine;
+    if(!nf.titre||!nf.theme){toast("Le titre et le thème sont obligatoires");return}
+    if(isNew||f._mine){CUSTOM.added=CUSTOM.added.filter(x=>x.id!==nf.id).concat([nf])}else{CUSTOM.edited[f.id]=nf}
+    saveCustom();go({edit:null,fiche:nf.id});toast(isNew?"Fiche créée":"Fiche enregistrée")};
+  if(!isNew){
+    const r=$("#restore");if(r)r.onclick=()=>{delete CUSTOM.edited[f.id];saveCustom();go({edit:null});toast("Version d'origine rétablie")};
+    $("#delF").onclick=()=>{$("#confDelF").hidden=false;$("#confDelF").scrollIntoView({block:"center"})};
+    $("#noDelF").onclick=()=>{$("#confDelF").hidden=true};
+    $("#yesDelF").onclick=()=>{if(base){CUSTOM.deleted.push(f.id);delete CUSTOM.edited[f.id]}else CUSTOM.added=CUSTOM.added.filter(x=>x.id!==f.id);FAV=FAV.filter(x=>x!==f.id);store.set("pse-fav",FAV);saveCustom();go({edit:null,fiche:null});toast("Fiche supprimée")};
+  }
+}
+
+/* ================= Personnaliser ================= */
+let persoKey=null;
+function viewPerso(){
+  const nEd=Object.keys(CUSTOM.edited).length,nAdd=CUSTOM.added.length,nDel=CUSTOM.deleted.length;
+  app.innerHTML=backBar("Personnaliser","Votre appli")+`<main class="wrap stack">
+   <section class="card"><div class="blk-h">${I("pen")}<h2>Listes du bilan</h2></div>
+    <p class="small muted">Ajoutez, renommez ou retirez les choix proposés dans le bilan.</p>
+    <div class="list">${Object.keys(LIST_DEFAULTS).map(k=>`<button class="item" data-list="${k}"><span class="grow"><h3>${LIST_LABELS[k]}</h3><span class="sum">${esc(L(k).join(" · "))}</span></span>${I("chev","icon chev")}</button>`).join("")}</div>
+   </section>
+   ${persoKey?listEditor(persoKey):""}
+   <section class="card"><div class="blk-h">${I("book")}<h2>Fiches de cours</h2></div>
+    <p class="small">${nAdd} fiche(s) créée(s) · ${nEd} modifiée(s) · ${nDel} supprimée(s)</p>
+    <p class="small muted">Pour modifier une fiche, ouvrez-la puis touchez « Modifier ». Pour en créer une, utilisez « Créer une fiche » en bas de l'onglet Cours.</p>
+    ${nDel?`<div class="list">${CUSTOM.deleted.map(id=>{const f=FICHES_BASE.find(x=>x.id===id);return f?`<div class="contact"><span class="grow">${esc(f.titre)}</span><button class="btn sm secondary" data-undel="${esc(id)}">Rétablir</button></div>`:""}).join("")}</div>`:""}
+   </section>
+   <section class="card"><div class="blk-h">${I("download")}<h2>Sauvegarde</h2></div>
+    <p class="small">Enregistrez vos fiches, listes et contacts dans un fichier pour les garder ou les donner à un coéquipier. Les bilans ne sont pas inclus.</p>
+    <div class="row"><button class="btn grow" id="exp">${I("download")}Exporter</button><label class="btn secondary grow" for="imp" style="cursor:pointer">${I("upload")}Importer</label><input type="file" id="imp" accept=".json,application/json" hidden></div>
+   </section>
+   <button class="btn secondary" id="resetAll">${I("redo")}Tout remettre comme à l'origine</button>
+   <div id="confReset" class="card confirm" hidden><h2>Tout remettre à l'origine ?</h2><p>Vos fiches créées, modifications et listes personnalisées seront effacées. Les bilans et contacts sont conservés.</p><div class="row"><button class="btn danger" id="yesReset">Tout effacer</button><button class="btn secondary" id="noReset">Annuler</button></div></div>
+  </main>`;
+  $("#tback").onclick=()=>{persoKey=null;go({tool:null})};
+  app.querySelectorAll("[data-list]").forEach(b=>b.onclick=()=>{persoKey=persoKey===b.dataset.list?null:b.dataset.list;render();const e=$("#ledit");if(e)e.scrollIntoView({block:"start"})});
+  app.querySelectorAll("[data-undel]").forEach(b=>b.onclick=()=>{CUSTOM.deleted=CUSTOM.deleted.filter(x=>x!==b.dataset.undel);saveCustom();render();toast("Fiche rétablie")});
+  if(persoKey)bindListEditor(persoKey);
+  $("#exp").onclick=async()=>{const d=await dl();const data=JSON.stringify({app:"aide-memoire-pse",version:1,exporte_le:new Date().toISOString(),custom:CUSTOM,lists:LISTS,contacts:CONTACTS,favoris:FAV},null,1);
+    if(!d){toast("Export indisponible ici");return}try{await d.save({filename:"reglages-aide-memoire-pse.json",data});toast("Réglages exportés")}catch(e){if(!e||e.code!=="declined")toast("Enregistrement impossible ici")}};
+  $("#imp").onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(j.app!=="aide-memoire-pse")throw 0;
+      if(j.custom){CUSTOM=Object.assign({edited:{},added:[],deleted:[]},j.custom);saveCustom()}if(j.lists){LISTS=j.lists;store.set("pse-lists",LISTS)}
+      if(Array.isArray(j.contacts)){const have=new Set(CONTACTS.map(c=>c.nom+c.num));CONTACTS=CONTACTS.concat(j.contacts.filter(c=>c&&c.nom&&c.num&&!have.has(c.nom+c.num)));store.set("pse-contacts",CONTACTS)}
+      if(Array.isArray(j.favoris)){FAV=[...new Set([...FAV,...j.favoris])];store.set("pse-fav",FAV)}
+      render();toast("Réglages importés")}catch(_){toast("Ce fichier n'est pas une sauvegarde de l'aide-mémoire")}};rd.readAsText(file)};
+  $("#resetAll").onclick=()=>{$("#confReset").hidden=false};$("#noReset").onclick=()=>{$("#confReset").hidden=true};
+  $("#yesReset").onclick=()=>{CUSTOM={edited:{},added:[],deleted:[]};saveCustom();LISTS={};store.set("pse-lists",LISTS);persoKey=null;render();toast("Contenu d'origine rétabli")};
+}
+let draftList=null;
+function listEditor(k){draftList=draftList&&draftList.k===k?draftList:{k,items:[...L(k)]};
+  return `<section class="card" id="ledit"><div class="row between"><div class="blk-h">${I("pen")}<h2>${LIST_LABELS[k]}</h2></div><button class="linkbtn" id="lclose">${I("x")}Fermer</button></div>
+   <div class="editlist">${draftList.items.map((it,i)=>`<div class="editrow"><input id="li${i}" data-li="${i}" value="${esc(it)}" aria-label="Élément ${i+1}"><button data-up="${i}" aria-label="Monter" ${i?"":"disabled"}>↑</button><button data-rm="${i}" aria-label="Retirer">${I("x")}</button></div>`).join("")}</div>
+   <div class="editrow"><input id="lnew" placeholder="Nouvel élément"><button id="ladd" aria-label="Ajouter">${I("plus")}</button></div>
+   <div class="row"><button class="btn grow" id="lsave">${I("check")}Enregistrer</button><button class="btn secondary" id="ldef">Liste d'origine</button></div></section>`}
+function bindListEditor(k){
+  const sync=()=>app.querySelectorAll("[data-li]").forEach(i=>draftList.items[+i.dataset.li]=i.value);
+  const add=()=>{sync();const v=$("#lnew").value.trim();if(!v)return;draftList.items.push(v);render();$("#lnew").focus()};
+  $("#ladd").onclick=add;$("#lnew").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};
+  app.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{sync();draftList.items.splice(+b.dataset.rm,1);render()});
+  app.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{sync();const i=+b.dataset.up;[draftList.items[i-1],draftList.items[i]]=[draftList.items[i],draftList.items[i-1]];render()});
+  $("#lsave").onclick=()=>{sync();LISTS[k]=[...new Set(draftList.items.map(x=>x.trim()).filter(Boolean))];store.set("pse-lists",LISTS);draftList=null;persoKey=null;render();toast("Liste enregistrée")};
+  $("#ldef").onclick=()=>{draftList={k,items:[...LIST_DEFAULTS[k]]};render()};
+  $("#lclose").onclick=()=>{draftList=null;persoKey=null;render()};
+}
+
+/* ================= DOCUMENTATION (référentiel RTN) ================= */
+const RTN_INDEX=[{"code": "01AC01", "page": 10, "titre": "Le citoyen de Sécurité Civile", "niveau": "PSE 1"}, {"code": "01AC02", "page": 12, "titre": "Enjeux et principes", "niveau": "PSE 1"}, {"code": "01AC03", "page": 14, "titre": "Attitude et comportement du secouriste", "niveau": "PSE 1"}, {"code": "01PR01", "page": 17, "titre": "L’abord relationnel en pratique", "niveau": "PSE 1"}, {"code": "01PR02", "page": 19, "titre": "Intervenir auprès d’un enfant", "niveau": "PSE 1"}, {"code": "01AC04", "page": 21, "titre": "Préservation du potentiel mental", "niveau": "PSE 1"}, {"code": "01FT01", "page": 25, "titre": "Évaluation de l’impact psychologique", "niveau": "PSE 1"}, {"code": "01FT02", "page": 26, "titre": "Stabiliser l’état psycho-physiologique", "niveau": "PSE 1"}, {"code": "01FT03", "page": 28, "titre": "L’écoute active", "niveau": "PSE 1"}, {"code": "01FT04", "page": 30, "titre": "La respiration contrôlée", "niveau": "PSE 1"}, {"code": "01FT05", "page": 32, "titre": "La focalisation/défocalisation", "niveau": "PSE 1"}, {"code": "02AC01", "page": 35, "titre": "Équipement de protection individuelle", "niveau": "PSE 1"}, {"code": "02PR01", "page": 37, "titre": "Sécurité sur intervention", "niveau": "PSE 1"}, {"code": "02FT01", "page": 38, "titre": "Dégagement d’urgence", "niveau": "PSE 1"}, {"code": "02PR02", "page": 40, "titre": "Sécurité sur intervention particulière", "niveau": "PSE 2"}, {"code": "03AC01", "page": 43, "titre": "Accident d’exposition à un risque viral", "niveau": "PSE 1"}, {"code": "03PR01", "page": 44, "titre": "Accident d’exposition à un risque viral", "niveau": "PSE 1"}, {"code": "03AC02", "page": 45, "titre": "Risque infectieux", "niveau": "PSE 1"}, {"code": "03PR02", "page": 47, "titre": "Précautions standards", "niveau": "PSE 1"}, {"code": "03FT01", "page": 48, "titre": "Utilisation des emballages", "niveau": "PSE 1"}, {"code": "03FT02", "page": 50, "titre": "Lavage des mains", "niveau": "PSE 1"}, {"code": "03FT03", "page": 51, "titre": "Friction des mains", "niveau": "PSE 1"}, {"code": "03FT04", "page": 52, "titre": "Retrait des gants à usage unique", "niveau": "PSE 1"}, {"code": "03FT05", "page": 53, "titre": "Utilisation des détergents et désinfectants", "niveau": "PSE 1"}, {"code": "03FT06", "page": 54, "titre": "Nettoyage et désinfection du matériel", "niveau": "PSE 1"}, {"code": "03FT07", "page": 57, "titre": "Nettoyage et désinfection", "niveau": "PSE 1"}, {"code": "03PR03", "page": 61, "titre": "Précautions particulières", "niveau": "PSE 1"}, {"code": "03FT08", "page": 62, "titre": "Équipement en moyens de protection", "niveau": "PSE 1"}, {"code": "04AC01", "page": 65, "titre": "Généralités sur les bilans", "niveau": "PSE 1"}, {"code": "04PR01", "page": 66, "titre": "Premier regard", "niveau": "PSE 1"}, {"code": "04PR02", "page": 67, "titre": "Deuxième regard", "niveau": "PSE 1"}, {"code": "04PR03", "page": 68, "titre": "Troisième regard", "niveau": "PSE 1"}, {"code": "04PR04", "page": 69, "titre": "Quatrième regard", "niveau": "PSE 1"}, {"code": "04PR05", "page": 71, "titre": "Surveillance de la victime", "niveau": "PSE 1"}, {"code": "04PR06", "page": 72, "titre": "Transmission du bilan", "niveau": "PSE 1"}, {"code": "04FT01", "page": 73, "titre": "Retournement à deux secouristes", "niveau": "PSE 1"}, {"code": "04FT02", "page": 75, "titre": "Retournement à un secouriste", "niveau": "PSE 1"}, {"code": "04FT03", "page": 76, "titre": "Retrait d’un casque de protection", "niveau": "PSE 1"}, {"code": "04FT04", "page": 78, "titre": "Libération des voies aériennes", "niveau": "PSE 1"}, {"code": "04FT05", "page": 80, "titre": "Libération des voies aériennes", "niveau": "PSE 1"}, {"code": "04FT06", "page": 81, "titre": "Libération des voies aériennes", "niveau": "PSE 1"}, {"code": "04FT07", "page": 82, "titre": "Évaluation de la fonction respiratoire", "niveau": "PSE 1"}, {"code": "04FT08", "page": 84, "titre": "Mesure de la saturation pulsée en oxygène", "niveau": "PSE 1"}, {"code": "04FT09", "page": 86, "titre": "Évaluation de la fonction circulatoire", "niveau": "PSE 1"}, {"code": "04FT10", "page": 89, "titre": "Mesure de la pression artérielle", "niveau": "PSE 1"}, {"code": "04FT11", "page": 92, "titre": "Réaliser un électrocardiogramme", "niveau": ""}, {"code": "04FT12", "page": 95, "titre": "Évaluation de la fonction neurologique", "niveau": "PSE 1"}, {"code": "04FT13", "page": 99, "titre": "Mesure de la glycémie capillaire", "niveau": "PSE 1"}, {"code": "04FT14", "page": 101, "titre": "Mesure de la température", "niveau": "PSE 1"}, {"code": "04FT15", "page": 103, "titre": "Recherche de lésions", "niveau": "PSE 1"}, {"code": "04FT16", "page": 105, "titre": "Mesure de la douleur", "niveau": "PSE 1"}, {"code": "05AC01", "page": 110, "titre": "La bouteille d’oxygène", "niveau": "PSE 1"}, {"code": "05FT01", "page": 113, "titre": "Administration d’oxygène par inhalation", "niveau": "PSE 1"}, {"code": "05AC02", "page": 116, "titre": "Hémorragies externes", "niveau": "PSE 1"}, {"code": "05PR01", "page": 117, "titre": "Hémorragies externes", "niveau": "PSE 1"}, {"code": "05AC03", "page": 118, "titre": "Hémorragies extériorisées", "niveau": "PSE 1"}, {"code": "05PR02", "page": 119, "titre": "Hémorragies extériorisées", "niveau": "PSE 1"}, {"code": "05FT02", "page": 120, "titre": "Compression manuelle", "niveau": "PSE 1"}, {"code": "05FT03", "page": 121, "titre": "Pansement compressif", "niveau": "PSE 1"}, {"code": "05FT04", "page": 123, "titre": "Garrot", "niveau": "PSE 1"}, {"code": "05FT05", "page": 125, "titre": "Gaze imbibée de substance hémostatique", "niveau": "PSE 1"}, {"code": "05FT06", "page": 126, "titre": "Techniques de réchauffement d’une victime", "niveau": "PSE 1"}, {"code": "05AC04", "page": 128, "titre": "Obstruction des voies aériennes", "niveau": "PSE 1"}, {"code": "05PR03", "page": 129, "titre": "Obstruction des voies aériennes", "niveau": "PSE 1"}, {"code": "05FT07", "page": 130, "titre": "Désobstruction par des claques dans le dos", "niveau": "PSE 1"}, {"code": "05FT08", "page": 132, "titre": "Désobstruction par", "niveau": "PSE 1"}, {"code": "05FT09", "page": 133, "titre": "Désobstruction par", "niveau": "PSE 1"}, {"code": "05AC05", "page": 135, "titre": "Arrêt cardiaque", "niveau": "PSE 1"}, {"code": "05PR04", "page": 138, "titre": "Arrêt cardiaque en équipe", "niveau": "PSE 1"}, {"code": "05PR05", "page": 140, "titre": "Arrêt cardiaque en sauveteur isolé", "niveau": "PSE 1"}, {"code": "05FT10", "page": 141, "titre": "Compressions thoraciques", "niveau": "PSE 1"}, {"code": "05FT11", "page": 143, "titre": "Ventilation artificielle par", "niveau": "PSE 1"}, {"code": "05FT12", "page": 146, "titre": "Ventilation artificielle", "niveau": "PSE 1"}, {"code": "05FT13", "page": 148, "titre": "Administration d’oxygène par insufflation", "niveau": "PSE 1"}, {"code": "05FT14", "page": 149, "titre": "Mise en place d’une canule oropharyngée", "niveau": "PSE 1"}, {"code": "05FT15", "page": 151, "titre": "Aspiration de mucosité", "niveau": "PSE 1"}, {"code": "05FT16", "page": 153, "titre": "Utilisation d’un défibrillateur", "niveau": "PSE 1"}, {"code": "05AC06", "page": 158, "titre": "Perte de connaissance", "niveau": "PSE 1"}, {"code": "05PR06", "page": 159, "titre": "Perte de connaissance en équipe", "niveau": "PSE 1"}, {"code": "05PR07", "page": 160, "titre": "Perte de connaissance en sauveteur isolé", "niveau": "PSE 1"}, {"code": "05FT17", "page": 161, "titre": "Position latérale de sécurité", "niveau": "PSE 1"}, {"code": "05FT18", "page": 163, "titre": "Position latérale de sécurité à un secouriste", "niveau": "PSE 1"}, {"code": "05AC07", "page": 165, "titre": "Détresse respiratoire", "niveau": "PSE 1"}, {"code": "05PR08", "page": 167, "titre": "Détresse respiratoire", "niveau": "PSE 1"}, {"code": "05AC08", "page": 168, "titre": "Détresse circulatoire", "niveau": "PSE 1"}, {"code": "05PR09", "page": 170, "titre": "Détresse circulatoire", "niveau": "PSE 1"}, {"code": "05AC09", "page": 171, "titre": "Détresse neurologique", "niveau": "PSE 1"}, {"code": "05PR10", "page": 173, "titre": "Détresse neurologique", "niveau": "PSE 1"}, {"code": "06AC01", "page": 175, "titre": "Malaise et aggravation de maladie", "niveau": "PSE 1"}, {"code": "06PR01", "page": 177, "titre": "Malaise et aggravation de maladie", "niveau": "PSE 1"}, {"code": "06FT01", "page": 178, "titre": "Positions d’attente et de transport", "niveau": "PSE 1"}, {"code": "06FT02", "page": 180, "titre": "Aide à la prise de médicaments", "niveau": "PSE 1"}, {"code": "06AC02", "page": 184, "titre": "Douleur thoracique (non traumatique)", "niveau": "PSE 2"}, {"code": "06PR02", "page": 186, "titre": "Douleur thoracique (non traumatique)", "niveau": "PSE 2"}, {"code": "06AC03", "page": 187, "titre": "Accident vasculaire cérébral", "niveau": "PSE 2"}, {"code": "06PR03", "page": 189, "titre": "Accident vasculaire cérébral", "niveau": "PSE 2"}, {"code": "06AC04", "page": 190, "titre": "Crise convulsive généralisée", "niveau": ""}, {"code": "06PR04", "page": 192, "titre": "Crise convulsive généralisée", "niveau": ""}, {"code": "06AC05", "page": 193, "titre": "Crise d’asthme", "niveau": ""}, {"code": "06PR05", "page": 194, "titre": "Crise d’asthme", "niveau": ""}, {"code": "06AC06", "page": 195, "titre": "Malaise hypoglycémique", "niveau": ""}, {"code": "06PR06", "page": 197, "titre": "Malaise hypoglycémique", "niveau": ""}, {"code": "06AC07", "page": 198, "titre": "Réaction allergique grave", "niveau": ""}, {"code": "06PR07", "page": 199, "titre": "Réaction allergique grave", "niveau": ""}, {"code": "07AC01", "page": 201, "titre": "Brûlures", "niveau": "PSE 1"}, {"code": "07PR01", "page": 203, "titre": "Brûlures", "niveau": "PSE 1"}, {"code": "07AC02", "page": 205, "titre": "Plaie", "niveau": "PSE 1"}, {"code": "07PR02", "page": 207, "titre": "Plaie", "niveau": "PSE 1"}, {"code": "07FT01", "page": 209, "titre": "Pansement", "niveau": "PSE 1"}, {"code": "07FT02", "page": 211, "titre": "Maintien d’un pansement", "niveau": "PSE 1"}, {"code": "07FT03", "page": 213, "titre": "Emballage au moyen d’un pansement stérile", "niveau": "PSE 1"}, {"code": "07AC03", "page": 214, "titre": "Amputation ou arrachement", "niveau": "PSE 1"}, {"code": "07PR03", "page": 215, "titre": "Amputation et arrachement", "niveau": "PSE 1"}, {"code": "07FT04", "page": 216, "titre": "Conditionner une partie du corps", "niveau": "PSE 1"}, {"code": "07AC04", "page": 217, "titre": "Traumatisme de l’abdomen", "niveau": "PSE 2"}, {"code": "07PR04", "page": 218, "titre": "Traumatisme de l’abdomen", "niveau": "PSE 2"}, {"code": "07AC05", "page": 219, "titre": "Traumatisme du thorax", "niveau": "PSE 2"}, {"code": "07PR05", "page": 220, "titre": "Traumatisme du thorax", "niveau": "PSE 2"}, {"code": "07AC06", "page": 221, "titre": "Traumatisme de la face", "niveau": "PSE 2"}, {"code": "07PR06", "page": 222, "titre": "Traumatisme de la face", "niveau": "PSE 2"}, {"code": "07AC07", "page": 223, "titre": "Traumatisme des membres", "niveau": "PSE 1"}, {"code": "07PR07", "page": 225, "titre": "Traumatisme des membres", "niveau": "PSE 1"}, {"code": "07FT05", "page": 226, "titre": "Application de froid", "niveau": "PSE 1"}, {"code": "07FT06", "page": 227, "titre": "Immobilisation d’un membre supérieur", "niveau": "PSE 1"}, {"code": "07FT07", "page": 229, "titre": "Réalignement de membre", "niveau": "PSE 2"}, {"code": "07FT08", "page": 231, "titre": "Immobilisation d’un membre", "niveau": "PSE 1"}, {"code": "07FT09", "page": 234, "titre": "Immobilisation d’un membre", "niveau": "PSE 1"}, {"code": "07FT10", "page": 237, "titre": "Immobilisation d’un membre inférieur", "niveau": ""}, {"code": "07AC08", "page": 239, "titre": "Traumatisme du dos et du cou", "niveau": "PSE 2"}, {"code": "07PR08", "page": 241, "titre": "Traumatisme du dos et du cou", "niveau": "PSE 2"}, {"code": "07FT11", "page": 246, "titre": "Maintien de la tête en position neutre", "niveau": "PSE 1"}, {"code": "07FT12", "page": 248, "titre": "Pose d’un collier cervical", "niveau": "PSE 1"}, {"code": "07FT13", "page": 250, "titre": "Pose de l’attelle cervico-thoracique", "niveau": "PSE 2"}, {"code": "07FT14", "page": 253, "titre": "Immobilisation générale sur un plan dur", "niveau": "PSE 2"}, {"code": "07FT15", "page": 258, "titre": "Immobilisation générale", "niveau": "PSE 2"}, {"code": "07AC09", "page": 260, "titre": "Traumatisme du crâne", "niveau": "PSE 2"}, {"code": "07PR09", "page": 262, "titre": "Traumatisme du crâne", "niveau": "PSE 2"}, {"code": "07AC10", "page": 263, "titre": "Traumatisme du bassin", "niveau": "PSE 2"}, {"code": "07PR10", "page": 264, "titre": "Traumatisme du bassin", "niveau": "PSE 2"}, {"code": "07FT16", "page": 265, "titre": "Contention pelvienne", "niveau": "PSE 2"}, {"code": "08AC01", "page": 268, "titre": "Accident électrique", "niveau": "PSE 2"}, {"code": "08PR01", "page": 270, "titre": "Accident électrique", "niveau": "PSE 2"}, {"code": "08AC02", "page": 271, "titre": "Noyade", "niveau": "PSE 1"}, {"code": "08PR02", "page": 273, "titre": "Noyade", "niveau": "PSE 1"}, {"code": "08AC03", "page": 275, "titre": "Accidents liés à la plongée", "niveau": ""}, {"code": "08PR03", "page": 278, "titre": "Accidents liés à la plongée", "niveau": ""}, {"code": "08AC04", "page": 279, "titre": "Accouchement inopiné", "niveau": "PSE 2"}, {"code": "08PR04", "page": 281, "titre": "Accouchement inopiné", "niveau": "PSE 2"}, {"code": "08PR05", "page": 283, "titre": "Prise en charge du nouveau-né à la naissance", "niveau": "PSE 2"}, {"code": "08FT01", "page": 285, "titre": "Soin au cordon ombilical", "niveau": "PSE 2"}, {"code": "08FT02", "page": 287, "titre": "Massage utérin", "niveau": "PSE 2"}, {"code": "08AC05", "page": 289, "titre": "Affections liées à la chaleur", "niveau": "PSE 2"}, {"code": "08PR06", "page": 291, "titre": "Affections liées à la chaleur", "niveau": "PSE 2"}, {"code": "08FT03", "page": 292, "titre": "Techniques de refroidissement d’une victime", "niveau": "PSE 2"}, {"code": "08AC06", "page": 294, "titre": "Hypothermie", "niveau": "PSE 2"}, {"code": "08PR07", "page": 296, "titre": "Hypothermie", "niveau": "PSE 2"}, {"code": "08AC07", "page": 298, "titre": "Gelures", "niveau": ""}, {"code": "08PR08", "page": 300, "titre": "Gelures", "niveau": ""}, {"code": "08AC08", "page": 301, "titre": "Intoxications", "niveau": "PSE 2"}, {"code": "08PR09", "page": 303, "titre": "Intoxications", "niveau": "PSE 2"}, {"code": "08PR10", "page": 304, "titre": "Intoxication en environnement toxique", "niveau": "PSE 2"}, {"code": "08AC09", "page": 305, "titre": "Piqûres et morsures", "niveau": "PSE 2"}, {"code": "08PR11", "page": 307, "titre": "Piqûres et morsures", "niveau": "PSE 2"}, {"code": "08AC10", "page": 309, "titre": "Syndrome de suspension", "niveau": ""}, {"code": "08PR12", "page": 311, "titre": "Syndrome de suspension", "niveau": ""}, {"code": "08AC11", "page": 312, "titre": "Pendaison, strangulation", "niveau": "PSE 2"}, {"code": "08PR13", "page": 313, "titre": "Pendaison, strangulation", "niveau": "PSE 2"}, {"code": "08AC12", "page": 314, "titre": "Victimes d’explosion", "niveau": ""}, {"code": "08PR14", "page": 316, "titre": "Victimes d’explosion", "niveau": ""}, {"code": "08AC13", "page": 317, "titre": "Compression de membre", "niveau": ""}, {"code": "08PR15", "page": 318, "titre": "Compression de membre", "niveau": ""}, {"code": "08AC14", "page": 319, "titre": "Victimes d’avalanche", "niveau": ""}, {"code": "08PR16", "page": 320, "titre": "Victimes d’avalanche", "niveau": ""}, {"code": "08AC15", "page": 321, "titre": "Accident liés à la foudre", "niveau": ""}, {"code": "08PR17", "page": 322, "titre": "Accidents liés à la foudre", "niveau": ""}, {"code": "09AC01", "page": 324, "titre": "Les personnes en situation de crise", "niveau": "PSE 2"}, {"code": "09PR01", "page": 328, "titre": "Prise en charge d’une personne", "niveau": "PSE 2"}, {"code": "10AC01", "page": 341, "titre": "Relevage et brancardage", "niveau": "PSE 2"}, {"code": "10FT01", "page": 345, "titre": "Aide à la marche", "niveau": "PSE 2"}, {"code": "10FT02", "page": 346, "titre": "Déplacement d’une victime", "niveau": "PSE 2"}, {"code": "10FT03", "page": 347, "titre": "Déplacement d’une victime non valide", "niveau": "PSE 2"}, {"code": "10FT04", "page": 349, "titre": "Préparation d’un dispositif de portage", "niveau": "PSE 1"}, {"code": "10FT05", "page": 351, "titre": "Transfert d’une victime", "niveau": "PSE 2"}, {"code": "10FT06", "page": 353, "titre": "Relevage à l’aide d’un brancard cuillère", "niveau": "PSE 2"}, {"code": "10FT07", "page": 355, "titre": "Relevage à quatre secouristes", "niveau": "PSE 2"}, {"code": "10FT08", "page": 358, "titre": "Relevage à trois secouristes", "niveau": "PSE 2"}, {"code": "10FT09", "page": 361, "titre": "Relevage d’une victime", "niveau": "PSE 2"}, {"code": "10FT10", "page": 363, "titre": "Arrimage de la victime", "niveau": "PSE 2"}, {"code": "10FT11", "page": 364, "titre": "Brancardage à quatre secouristes", "niveau": "PSE 2"}, {"code": "10FT12", "page": 367, "titre": "Brancardage à trois secouristes", "niveau": "PSE 2"}, {"code": "10FT13", "page": 370, "titre": "Installation d’une victime", "niveau": "PSE 2"}, {"code": "11AC01", "page": 373, "titre": "Situation à nombreuses victimes", "niveau": "PSE 1"}, {"code": "11FT01", "page": 375, "titre": "Repérage en cas de nombreuses victimes", "niveau": "PSE 1"}, {"code": "12AC01", "page": 378, "titre": "Informations générales", "niveau": "PSE 2"}, {"code": "12AC02", "page": 380, "titre": "Alerte", "niveau": "PSE 1"}, {"code": "12AC03", "page": 382, "titre": "Alerte et protection des populations", "niveau": "PSE 1"}, {"code": "13AC01", "page": 385, "titre": "Obligations pour les formations", "niveau": "PSE 2"}];
+const RTN_PDF="docs/rtn-dgscgc-07-2026.pdf";
+const CHAPITRES={"01":"Attitude et comportement","02":"Protection et sécurité","03":"Hygiène et asepsie","04":"Bilans","05":"Urgences vitales","06":"Malaises et affections spécifiques","07":"Traumatismes","08":"Atteintes circonstancielles et environnementales","09":"Souffrance psychique et comportements inhabituels","10":"Relevage et brancardage","11":"Situations particulières","12":"Divers","13":"Formations"};
+const TYPES={AC:"Connaissances",PR:"Procédure",FT:"Technique",CT:"Contenu",EN:"Encadré"};
+const rtnPage=code=>{const x=RTN_INDEX.find(r=>r.code===code);return x?x.page:null};
+function openRtn(page){if(!RTN_PDF){toast("Référentiel indisponible ici");return}const a=document.createElement("a");a.href=RTN_PDF+(page?`#page=${page}`:"");a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+function viewDocs(){
+  const T=terms(S.dq||"");
+  const list=RTN_INDEX.filter(r=>(!S.dch||r.code.slice(0,2)===S.dch)&&(!T.length||T.every(t=>norm(r.code+" "+r.titre+" "+(CHAPITRES[r.code.slice(0,2)]||"")).includes(t))));
+  const groups={};list.forEach(r=>{(groups[r.code.slice(0,2)]=groups[r.code.slice(0,2)]||[]).push(r)});
+  app.innerHTML=`<header class="topbar"><div class="wrap">
+    <div><div class="eyebrow">Références techniques nationales · DGSCGC 07-2026</div><h1>Documentation</h1></div>
+    <div class="search">${I("search")}<input id="dq" type="search" placeholder="Code ou titre : 05FT04, garrot, PLS…" value="${esc(S.dq||"")}" autocomplete="off" aria-label="Rechercher dans le référentiel"></div>
+    <div class="hscroll" role="group" aria-label="Chapitres"><button class="pill" data-dch="" aria-pressed="${!S.dch}">Tous</button>${Object.entries(CHAPITRES).map(([k,v])=>`<button class="pill" data-dch="${k}" aria-pressed="${S.dch===k}">${k} · ${esc(v)}</button>`).join("")}</div>
+   </div></header>
+   <main class="wrap stack">
+    <button class="btn block" id="openPdf">${I("book")}Ouvrir le référentiel complet (PDF, 389 pages)</button>
+    ${PWA?`<p class="small muted" id="pdfState">Le référentiel est gardé sur le téléphone après la première ouverture.</p>`:""}
+    ${list.length?Object.entries(groups).map(([k,rs])=>`<div class="section-title"><span class="eyebrow">${k} · ${esc(CHAPITRES[k]||"")}</span><span class="small muted mono">${rs.length}</span></div><div class="list">${rs.map(r=>`<button class="item" data-page="${r.page}"><span class="mono small" style="min-width:4.6em;color:var(--accent);font-weight:600;padding-top:2px">${r.code}</span><span class="grow"><h3>${hl(r.titre,T)}</h3><span class="row" style="gap:6px"><span class="small muted">${TYPES[r.code.slice(2,4)]||""} · page ${r.page}</span>${r.niveau?lvlTag(r.niveau):""}</span></span>${I("chev","icon chev")}</button>`).join("")}</div>`).join("")
+      :`<div class="card empty"><p>Aucune fiche du référentiel ne correspond.</p></div>`}
+    <p class="foot">Document officiel de la Direction générale de la sécurité civile et de la gestion des crises.</p>
+   </main>`;
+  const q=$("#dq");q.oninput=()=>{S.dq=q.value;persist();const pos=q.selectionStart;viewDocs();const n=$("#dq");n.focus();n.setSelectionRange(pos,pos)};
+  app.querySelectorAll("[data-dch]").forEach(b=>b.onclick=()=>{S.dch=b.dataset.dch;persist();viewDocs()});
+  $("#openPdf").onclick=()=>openRtn(0);
+  app.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>openRtn(+b.dataset.page));
+  if(PWA&&"caches" in window)caches.match(RTN_PDF).then(r=>{const e=$("#pdfState");if(e&&r)e.textContent="Référentiel disponible hors connexion sur ce téléphone."}).catch(()=>{});
+}
+
+H=H.map(hydrate);saveH();
+render();
+</script>
+
+</body></html>
